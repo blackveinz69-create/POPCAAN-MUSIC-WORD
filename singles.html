@@ -1,0 +1,2353 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Popcaan Singles | POPCAAN MUSIC WORLD</title>
+
+<meta name="description" content="Explore 151 Popcaan lead-artist singles. Search dancehall songs, browse by year and discover music through YouTube.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+
+/* =========================================
+   01. GLOBAL DESIGN SYSTEM
+========================================= */
+
+:root {
+  --bg: #080b10;
+  --surface: #101620;
+  --surface2: #151e2a;
+  --border: rgba(255,255,255,.09);
+  --lime: #b7f34a;
+  --blue: #3977ff;
+  --cyan: #54e2db;
+  --white: #f5f7fb;
+  --muted: #929cab;
+
+  --heading: 'Space Grotesk', sans-serif;
+  --body: 'Inter', sans-serif;
+  --code: 'JetBrains Mono', monospace;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: var(--body);
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.container {
+  width: min(1300px,90%);
+  margin: auto;
+}
+
+.section {
+  padding: 85px 0;
+}
+
+.tag {
+  display: block;
+  color: var(--lime);
+  font-family: var(--code);
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+.heading {
+  font-family: var(--heading);
+  font-size: clamp(31px,5vw,53px);
+  line-height: 1.12;
+  margin-bottom: 15px;
+}
+
+.heading span {
+  color: var(--lime);
+}
+
+.description {
+  color: var(--muted);
+  max-width: 650px;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 19px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 800;
+  transition: .3s;
+  border: 1px solid transparent;
+}
+
+.btn-primary {
+  background: var(--lime);
+  color: #080b10;
+}
+
+.btn-primary:hover {
+  background: white;
+  transform: translateY(-3px);
+}
+
+.btn-outline {
+  color: white;
+  border-color: var(--border);
+  background: rgba(255,255,255,.04);
+}
+
+.btn-outline:hover {
+  border-color: var(--lime);
+  color: var(--lime);
+}
+
+/* =========================================
+   02. NAVIGATION
+========================================= */
+
+header {
+  height: 82px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(8,11,16,.94);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+  width: min(1400px,92%);
+  height: 100%;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  font-family: var(--heading);
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.brand span {
+  color: var(--lime);
+}
+
+.brand small {
+  display: block;
+  font-family: var(--code);
+  font-size: 8px;
+  color: var(--muted);
+  letter-spacing: 3px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.nav-links a {
+  color: #b5bdc9;
+  font-size: 11px;
+  font-weight: 600;
+  transition: .3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--lime);
+}
+
+.nav-links .nav-cta {
+  background: var(--lime);
+  color: #080b10;
+  padding: 11px 15px;
+  border-radius: 4px;
+}
+
+.menu-toggle {
+  display: none;
+  color: white;
+  background: none;
+  border: none;
+  font-size: 23px;
+}
+
+/* =========================================
+   03. HERO
+========================================= */
+
+.hero {
+  min-height: 440px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      90deg,
+      #080b10 5%,
+      rgba(8,11,16,.92) 48%,
+      rgba(8,11,16,.4)
+    ),
+    linear-gradient(0deg,#080b10,transparent 80%),
+    url("https://images.complex.com/complex/image/upload/q_auto,f_auto,g_center,c_fill,dpr_auto,w_1000,h_1200/v1755118690/CS_BrandArtist_Mobile_Popcaan_4x5_aca07i.png")
+    center 40%/cover no-repeat;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  background: var(--blue);
+  filter: blur(180px);
+  opacity: .17;
+  right: -170px;
+  top: -100px;
+}
+
+.hero-content {
+  width: min(1250px,88%);
+  margin: auto;
+  position: relative;
+  z-index: 2;
+  animation: reveal 1s ease;
+}
+
+.breadcrumb {
+  font-family: var(--code);
+  font-size: 10px;
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+
+.breadcrumb a {
+  color: var(--lime);
+}
+
+.hero-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: rgba(183,243,74,.08);
+  border: 1px solid rgba(183,243,74,.25);
+  border-radius: 30px;
+  padding: 10px 14px;
+  font-family: var(--code);
+  color: var(--lime);
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.pulse {
+  width: 7px;
+  height: 7px;
+  background: var(--lime);
+  border-radius: 50%;
+  box-shadow: 0 0 12px var(--lime);
+  animation: blink 1.6s infinite;
+}
+
+.hero h1 {
+  font-family: var(--heading);
+  font-size: clamp(60px,10vw,110px);
+  line-height: .97;
+  letter-spacing: -5px;
+  margin: 28px 0 20px;
+}
+
+.hero h1 span {
+  color: var(--lime);
+}
+
+.hero p {
+  color: #c1c9d4;
+  font-size: 14px;
+  line-height: 1.9;
+  max-width: 600px;
+  margin-bottom: 28px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* =========================================
+   04. STATS
+========================================= */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 14px;
+  position: relative;
+  z-index: 5;
+  margin-top: -18px;
+}
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 22px;
+  border-radius: 8px;
+  transition: .3s;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--lime);
+}
+
+.stat-card i {
+  color: var(--lime);
+  font-size: 20px;
+  margin-bottom: 14px;
+}
+
+.stat-card h2 {
+  font-family: var(--heading);
+  font-size: 32px;
+}
+
+.stat-card p {
+  color: var(--muted);
+  font-family: var(--code);
+  font-size: 9px;
+  margin-top: 5px;
+}
+
+/* =========================================
+   05. CATALOGUE CONTROLS
+========================================= */
+
+.catalog-section {
+  padding-top: 90px;
+}
+
+.catalog-toolbar {
+  margin-top: 35px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.search-box {
+  display: flex;
+  flex: 1;
+  min-width: 260px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.search-box input {
+  flex: 1;
+  min-width: 0;
+  padding: 15px;
+  background: transparent;
+  color: white;
+  outline: none;
+  border: none;
+  font-size: 12px;
+}
+
+.search-box input::placeholder {
+  color: #697587;
+}
+
+.search-box button {
+  padding: 0 20px;
+  background: var(--lime);
+  border: none;
+  color: #080b10;
+}
+
+.select-box {
+  background: var(--surface);
+  color: white;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  outline: none;
+  padding: 0 14px;
+  font-size: 11px;
+  min-height: 48px;
+}
+
+.select-box option {
+  background: var(--surface);
+  color: white;
+}
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 22px 0;
+}
+
+.filter-btn {
+  background: var(--surface);
+  color: #aeb8c7;
+  border: 1px solid var(--border);
+  padding: 10px 15px;
+  border-radius: 30px;
+  font-size: 10px;
+  font-weight: 600;
+  transition: .3s;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  background: var(--lime);
+  color: #080b10;
+  border-color: var(--lime);
+}
+
+.results-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--border);
+  padding: 20px 0;
+  margin-bottom: 23px;
+}
+
+.results-bar p {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.results-bar strong {
+  color: var(--lime);
+}
+
+#clearFilters {
+  background: transparent;
+  border: none;
+  color: var(--lime);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* =========================================
+   06. SINGLE SONG CARDS
+========================================= */
+
+.singles-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 14px;
+}
+
+.song-card {
+  min-width: 0;
+  position: relative;
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 17px;
+  transition: .3s;
+  animation: reveal .45s ease both;
+}
+
+.song-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--lime);
+  background: #131c28;
+}
+
+.song-number {
+  min-width: 36px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  background: rgba(183,243,74,.08);
+  border: 1px solid rgba(183,243,74,.13);
+  border-radius: 6px;
+  color: var(--lime);
+  font-family: var(--code);
+  font-size: 11px;
+}
+
+.song-content {
+  min-width: 0;
+  flex: 1;
+}
+
+.song-content h3 {
+  font-family: var(--heading);
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 5px;
+  overflow-wrap: anywhere;
+}
+
+.song-year {
+  color: var(--lime);
+  font-family: var(--code);
+  font-size: 9px;
+}
+
+.song-credit {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+  margin-top: 7px;
+}
+
+.song-type {
+  display: inline-block;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .5px;
+  color: #aab5c4;
+  border: 1px solid var(--border);
+  padding: 4px 6px;
+  border-radius: 3px;
+  margin-top: 7px;
+}
+
+.youtube-btn {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  display: grid;
+  place-items: center;
+  background: rgba(183,243,74,.08);
+  border: 1px solid rgba(183,243,74,.2);
+  color: var(--lime);
+  border-radius: 50%;
+  transition: .3s;
+}
+
+.youtube-btn:hover {
+  color: #080b10;
+  background: var(--lime);
+}
+
+.empty-state {
+  grid-column: 1/-1;
+  padding: 55px 20px;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.empty-state i {
+  display: block;
+  font-size: 35px;
+  color: var(--lime);
+  margin-bottom: 15px;
+}
+
+/* =========================================
+   07. PAGINATION
+========================================= */
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 38px;
+}
+
+.page-btn {
+  min-width: 39px;
+  min-height: 39px;
+  padding: 8px;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: #aeb8c7;
+  font-size: 11px;
+  transition: .3s;
+}
+
+.page-btn.active,
+.page-btn:hover:not(:disabled) {
+  background: var(--lime);
+  color: #080b10;
+  border-color: var(--lime);
+}
+
+.page-btn:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+
+.page-ellipsis {
+  color: var(--muted);
+  font-size: 12px;
+  padding: 0 3px;
+}
+
+/* =========================================
+   08. YOUTUBE FEATURE
+========================================= */
+
+.youtube-feature {
+  background:
+    radial-gradient(circle at 90% 20%,rgba(57,119,255,.18),transparent 35%),
+    #101722;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.youtube-box {
+  padding: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  background: rgba(255,255,255,.025);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.youtube-box h2 {
+  font-family: var(--heading);
+  font-size: clamp(28px,4vw,43px);
+  margin-bottom: 12px;
+}
+
+.youtube-box p {
+  font-size: 12px;
+  line-height: 1.9;
+  color: var(--muted);
+  max-width: 600px;
+}
+
+.youtube-icon {
+  flex-shrink: 0;
+  font-size: 90px;
+  color: #ff3030;
+}
+
+/* =========================================
+   09. FOOTER
+========================================= */
+
+footer {
+  background: #06090d;
+  padding: 60px 0 25px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 40px;
+  padding-bottom: 40px;
+}
+
+.footer-description {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.9;
+  max-width: 390px;
+  margin-top: 15px;
+}
+
+.footer-column h4 {
+  color: var(--lime);
+  font-family: var(--code);
+  font-size: 11px;
+  margin-bottom: 18px;
+}
+
+.footer-column a {
+  display: block;
+  color: #9da7b6;
+  font-size: 11px;
+  margin: 13px 0;
+  transition: .3s;
+}
+
+.footer-column a:hover {
+  color: var(--lime);
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-top: 1px solid var(--border);
+  padding-top: 22px;
+}
+
+.footer-bottom p {
+  color: #697485;
+  font-family: var(--code);
+  font-size: 9px;
+}
+
+/* =========================================
+   10. FLOATING YOUTUBE LINK
+========================================= */
+
+.youtube-float {
+  position: fixed;
+  z-index: 900;
+  right: 24px;
+  bottom: 24px;
+  width: 52px;
+  height: 52px;
+  background: #ff3030;
+  color: white;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  box-shadow: 0 8px 30px rgba(0,0,0,.4);
+  transition: .3s;
+}
+
+.youtube-float:hover {
+  transform: scale(1.12);
+}
+
+/* =========================================
+   11. ANIMATIONS
+========================================= */
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes blink {
+  0%,100% { opacity: 1; }
+  50% { opacity: .35; }
+}
+
+/* =========================================
+   12. RESPONSIVE DESIGN
+========================================= */
+
+@media(max-width:1100px) {
+  .singles-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+
+@media(max-width:800px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 81px;
+    left: 0;
+    width: 100%;
+    padding: 25px;
+    background: #0b1018;
+    border-bottom: 1px solid var(--border);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .youtube-box {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 30px;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .footer-grid > div:first-child {
+    grid-column: 1/-1;
+  }
+}
+
+@media(max-width:520px) {
+  .section {
+    padding: 65px 0;
+  }
+
+  .hero {
+    min-height: 440px;
+    background-position: 62% center;
+  }
+
+  .hero h1 {
+    letter-spacing: -3px;
+  }
+
+  .singles-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .catalog-toolbar {
+    flex-direction: column;
+  }
+
+  .search-box {
+    min-height: 47px;
+  }
+
+  .select-box {
+    width: 100%;
+    min-height: 45px;
+  }
+
+  .stat-card {
+    padding: 17px;
+  }
+
+  .stat-card h2 {
+    font-size: 27px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-grid > div:first-child {
+    grid-column: auto;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =====================================
+     01. HEADER
+===================================== -->
+
+<header>
+
+  <div class="navbar">
+
+    <a href="index.html" class="brand">
+      POPCAAN<span>.</span>
+      <small>MUSIC WORLD</small>
+    </a>
+
+    <button class="menu-toggle"
+      id="menuToggle"
+      aria-label="Open navigation"
+      aria-expanded="false">
+
+      <i class="fa-solid fa-bars"></i>
+
+    </button>
+
+    <nav class="nav-links" id="navLinks">
+
+      <a href="index.html">HOME</a>
+
+      <a href="album.html">ALBUMS</a>
+
+      <a href="singles.html" class="active">SINGLES</a>
+
+      <a href="featured.html">FEATURED</a>
+
+      <a href="videos.html">VIDEOS</a>
+
+      <a href="audio.html">AUDIO</a>
+
+      <a href="latest.html">LATEST</a>
+
+      <a href="https://www.youtube.com/@PopcaanMusic"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="nav-cta">
+
+        OFFICIAL YOUTUBE
+
+      </a>
+
+    </nav>
+
+  </div>
+
+</header>
+
+
+<main>
+
+<!-- =====================================
+     02. HERO SECTION
+===================================== -->
+
+<section class="hero">
+
+  <div class="hero-content">
+
+    <div class="breadcrumb">
+      <a href="index.html">HOME</a>
+      / MUSIC LIBRARY / SINGLES
+    </div>
+
+    <div class="hero-label">
+      <span class="pulse"></span>
+      POPCAAN LEAD-ARTIST SINGLES ARCHIVE
+    </div>
+
+    <h1>
+      THE 151<br>
+      <span>SINGLES.</span>
+    </h1>
+
+    <p>
+      Explore Popcaan's historical lead-artist singles
+      collection. Search the catalogue, browse releases
+      by year and discover the music through YouTube.
+    </p>
+
+    <div class="hero-actions">
+
+      <a href="#library" class="btn btn-primary">
+        <i class="fa-solid fa-music"></i>
+        EXPLORE ALL SINGLES
+      </a>
+
+      <a href="https://www.youtube.com/@PopcaanMusic"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="btn btn-outline">
+
+        <i class="fa-brands fa-youtube"></i>
+        OFFICIAL CHANNEL
+
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================
+     03. LIBRARY STATISTICS
+===================================== -->
+
+<section class="container">
+
+  <div class="stats">
+
+    <div class="stat-card">
+
+      <i class="fa-solid fa-music"></i>
+
+      <h2 id="totalSongs">151</h2>
+
+      <p>CATALOGUE ENTRIES</p>
+
+    </div>
+
+    <div class="stat-card">
+
+      <i class="fa-solid fa-calendar-days"></i>
+
+      <h2>13</h2>
+
+      <p>RELEASE YEARS · 2010–2022</p>
+
+    </div>
+
+    <div class="stat-card">
+
+      <i class="fa-solid fa-headphones"></i>
+
+      <h2>FREE</h2>
+
+      <p>MUSIC DISCOVERY</p>
+
+    </div>
+
+    <div class="stat-card">
+
+      <i class="fa-brands fa-youtube"></i>
+
+      <h2>YOUTUBE</h2>
+
+      <p>LISTENING DESTINATION</p>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================
+     04. SINGLES LIBRARY
+===================================== -->
+
+<section class="section catalog-section" id="library">
+
+  <div class="container">
+
+    <span class="tag">// 01. COMPLETE MUSIC DIRECTORY</span>
+
+    <h2 class="heading">
+      DISCOVER THE <span>151 SINGLES.</span>
+    </h2>
+
+    <p class="description">
+      Search by song title, year or collaborator.
+      Use the filters to explore different periods
+      of Popcaan's dancehall career.
+    </p>
+
+
+    <!-- SEARCH AND SORT -->
+
+    <div class="catalog-toolbar">
+
+      <div class="search-box">
+
+        <input
+          type="search"
+          id="songSearch"
+          placeholder="Search a song, collaborator or year..."
+          aria-label="Search Popcaan singles">
+
+        <button id="searchButton"
+          aria-label="Search">
+
+          <i class="fa-solid fa-magnifying-glass"></i>
+
+        </button>
+
+      </div>
+
+
+      <select class="select-box"
+        id="yearFilter"
+        aria-label="Filter by release year">
+
+        <option value="all">ALL YEARS</option>
+
+      </select>
+
+
+      <select class="select-box"
+        id="sortFilter"
+        aria-label="Sort songs">
+
+        <option value="oldest">OLDEST FIRST</option>
+
+        <option value="newest">NEWEST FIRST</option>
+
+        <option value="az">TITLE A–Z</option>
+
+        <option value="za">TITLE Z–A</option>
+
+      </select>
+
+    </div>
+
+
+    <!-- RELEASE PERIOD FILTERS -->
+
+    <div class="filter-row">
+
+      <button class="filter-btn active"
+        data-period="all">
+
+        ALL SINGLES
+
+      </button>
+
+      <button class="filter-btn"
+        data-period="2010-2014">
+
+        2010–2014
+
+      </button>
+
+      <button class="filter-btn"
+        data-period="2015-2018">
+
+        2015–2018
+
+      </button>
+
+      <button class="filter-btn"
+        data-period="2019-2022">
+
+        2019–2022
+
+      </button>
+
+    </div>
+
+
+    <!-- SEARCH RESULTS INFORMATION -->
+
+    <div class="results-bar">
+
+      <p id="resultsText" aria-live="polite">
+
+        Loading singles...
+
+      </p>
+
+      <button id="clearFilters">
+        <i class="fa-solid fa-rotate-left"></i>
+        RESET FILTERS
+      </button>
+
+    </div>
+
+
+    <!-- MUSIC CARD CONTAINER -->
+
+    <div class="singles-grid" id="singlesGrid">
+
+      <!-- JavaScript displays all 151 catalogue entries -->
+
+    </div>
+
+
+    <!-- PAGINATION -->
+
+    <div class="pagination" id="pagination">
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================
+     05. OFFICIAL YOUTUBE CHANNEL
+===================================== -->
+
+<section class="section youtube-feature">
+
+  <div class="container">
+
+    <div class="youtube-box">
+
+      <div>
+
+        <span class="tag">// 02. OFFICIAL ARTIST CHANNEL</span>
+
+        <h2>
+          DISCOVER MORE
+          <span style="color:var(--lime)">UNRULY MUSIC.</span>
+        </h2>
+
+        <p>
+          Visit Popcaan's official YouTube Artist Channel
+          for available music uploads, official releases,
+          visualizers and music videos.
+
+          Search results are discovery links; check the
+          uploader before treating a particular upload
+          as an official release.
+        </p>
+
+        <br>
+
+        <a href="https://www.youtube.com/@PopcaanMusic"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="btn btn-primary">
+
+          <i class="fa-brands fa-youtube"></i>
+
+          VISIT POPCAAN'S OFFICIAL CHANNEL
+
+        </a>
+
+      </div>
+
+      <i class="fa-brands fa-youtube youtube-icon"></i>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================
+     06. MORE MUSIC COLLECTIONS
+===================================== -->
+
+<section class="section">
+
+  <div class="container">
+
+    <span class="tag">// 03. EXPLORE MORE MUSIC</span>
+
+    <h2 class="heading">
+      KEEP <span>DISCOVERING.</span>
+    </h2>
+
+    <p class="description">
+      Continue exploring other sections of the
+      Popcaan Music World platform.
+    </p>
+
+    <div style="
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+      gap:14px;
+      margin-top:30px;
+    ">
+
+      <a href="album.html"
+         class="song-card">
+
+        <span class="song-number">
+          <i class="fa-solid fa-compact-disc"></i>
+        </span>
+
+        <div class="song-content">
+          <h3>ALBUMS</h3>
+          <span class="song-year">PROJECT LIBRARY</span>
+        </div>
+
+        <i class="fa-solid fa-arrow-right accent"></i>
+
+      </a>
+
+
+      <a href="featured.html"
+         class="song-card">
+
+        <span class="song-number">
+          <i class="fa-solid fa-microphone-lines"></i>
+        </span>
+
+        <div class="song-content">
+          <h3>FEATURED</h3>
+          <span class="song-year">GUEST APPEARANCES</span>
+        </div>
+
+        <i class="fa-solid fa-arrow-right accent"></i>
+
+      </a>
+
+
+      <a href="videos.html"
+         class="song-card">
+
+        <span class="song-number">
+          <i class="fa-brands fa-youtube"></i>
+        </span>
+
+        <div class="song-content">
+          <h3>VIDEOS</h3>
+          <span class="song-year">VIDEO LIBRARY</span>
+        </div>
+
+        <i class="fa-solid fa-arrow-right accent"></i>
+
+      </a>
+
+
+      <a href="latest.html"
+         class="song-card">
+
+        <span class="song-number">
+          <i class="fa-solid fa-bolt"></i>
+        </span>
+
+        <div class="song-content">
+          <h3>LATEST RELEASES</h3>
+          <span class="song-year">NEW MUSIC</span>
+        </div>
+
+        <i class="fa-solid fa-arrow-right accent"></i>
+
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+</main>
+
+
+<!-- =====================================
+     07. FOOTER
+===================================== -->
+
+<footer>
+
+  <div class="container">
+
+    <div class="footer-grid">
+
+      <div>
+
+        <a href="index.html" class="brand">
+          POPCAAN<span>.</span>
+          <small>MUSIC WORLD</small>
+        </a>
+
+        <p class="footer-description">
+
+          An independent music discovery platform
+          celebrating Popcaan and Jamaican Dancehall.
+
+          Explore the singles archive and discover
+          music through authorized listening platforms.
+
+        </p>
+
+      </div>
+
+
+      <div class="footer-column">
+
+        <h4>DISCOVER</h4>
+
+        <a href="index.html">Home</a>
+
+        <a href="album.html">Albums</a>
+
+        <a href="singles.html">Solo Singles</a>
+
+        <a href="featured.html">Featured Songs</a>
+
+        <a href="videos.html">Music Videos</a>
+
+        <a href="audio.html">Audio</a>
+
+      </div>
+
+
+      <div class="footer-column">
+
+        <h4>OFFICIAL LINKS</h4>
+
+        <a href="https://officialpopcaan.com/"
+          target="_blank"
+          rel="noopener noreferrer">
+
+          Official Website
+
+        </a>
+
+        <a href="https://www.youtube.com/@PopcaanMusic"
+          target="_blank"
+          rel="noopener noreferrer">
+
+          Official YouTube
+
+        </a>
+
+        <a href="https://instagram.com/popcaanmusic"
+          target="_blank"
+          rel="noopener noreferrer">
+
+          Instagram
+
+        </a>
+
+        <a href="contact.html">Contact</a>
+
+      </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+      <p>© 2026 POPCAAN MUSIC WORLD</p>
+
+      <p>
+        INDEPENDENT FAN PROJECT · NOT AFFILIATED WITH POPCAAN
+      </p>
+
+    </div>
+
+  </div>
+
+</footer>
+
+
+<!-- FLOATING YOUTUBE BUTTON -->
+
+<a href="https://www.youtube.com/@PopcaanMusic"
+   class="youtube-float"
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="Open Popcaan official YouTube channel">
+
+  <i class="fa-brands fa-youtube"></i>
+
+</a>
+
+
+<!-- =====================================
+     08. JAVASCRIPT MUSIC DATABASE
+===================================== -->
+
+<script>
+
+/*
+================================================
+POPCAAN MUSIC WORLD
+SINGLES DATABASE
+================================================
+
+This is the requested 151-entry historical
+lead-artist singles collection.
+
+The artist-led category includes co-led releases
+and Popcaan-led collaborations.
+
+The separately credited featured-artist catalogue
+belongs on featured.html.
+
+The list is stored locally so this page does
+not depend on a paid music API.
+*/
+
+
+const SINGLE_ROWS = `2010|Gangster City|
+2011|Way Up|with Anju Blaxx
+2011|Only Man She Want|
+2011|Raving|
+2011|Naughty Girl|with Anju Blaxx
+2011|Party Shot (Raving, Pt. 2)|
+2011|No Yes Man|
+2012|Get Gyal Easy|
+2012|Kick Dem fe Fun|
+2012|Clean|
+2012|Nuh Link with Enemy|
+2012|Fry Yiy|with Anju Blaxx
+2012|Badmind a Kill Dem|
+2012|She a Gwan Good (Medal)|
+2012|Mi Baby Dat|with Anju Blaxx
+2012|Can't Believe It|
+2012|Food Haffi Run|
+2012|Youth Affi Born|
+2012|Kill Bwoy Quick|
+2012|Party Non Stop|
+2012|Dem Nuh Worry Me|
+2012|Jingle Bell|
+2012|Road Hafi Tek On|
+2012|Bad Any Weh|
+2013|Lord Protect Them|
+2013|Unruly Gal|
+2013|Unruly Rave|
+2013|Your My Baby|
+2013|Born Bad|
+2013|Nuh Ramp|with Anju Blaxx
+2013|Every Gyal a Fi We|
+2014|Neva Fraid|
+2014|Only Jah Know|with Notnice
+2014|Love Yuh Bad|
+2014|Tie Mi|with Anju Blaxx
+2014|Unruly Party|
+2014|Fix Things|
+2015|Dream|
+2015|Dem a Knock Off (Killy Killy)|
+2015|Junction|
+2015|Mad Me|
+2015|Mama Pray fa Me|
+2015|Rup Rup (Bad Inna Real Life)|
+2015|Slap One|
+2015|Unruly Prayer|
+2015|Inna Yuh Belly|
+2015|Testify|
+2015|My God|
+2015|Gal Farm|
+2015|Weed Is My Best Friend|
+2015|God Alone|with Notnice
+2015|Homemade|with Notnice
+2016|Fiesty Chat|
+2016|High All Day|with Notnice
+2016|Feel Good|with Notnice
+2016|Wicked Man Thing|
+2016|Never Get Pick|featuring Versatile
+2016|Kill Badmind|with Anju Blaxx
+2016|Never Sober|
+2016|So Lie|
+2016|VVIP|
+2016|Ova Dweet|
+2016|Warrior|
+2016|Man a Murdera|
+2016|Killy Killy|
+2016|World Cup|with Notnice
+2016|Ky Kwengko|with Dosa Medicine
+2016|Bad Ah Yard|
+2016|Dutty Dread|with Notnice
+2016|Up Top|
+2016|Nah Idle|
+2016|Mi Unruly|
+2016|Fully Auto|
+2016|Stay Up|with Notnice
+2016|New Level|with Notnice
+2016|Fresh Jordan|with Anju Blaxx
+2016|Christmas Gift|with Notnice
+2017|Unruly King|
+2017|It Real|
+2017|Jungle Justice|
+2017|In Love|with Notnice
+2017|Stronger Now|with Notnice
+2017|Real Thugz|
+2017|My Story|with Davido
+2017|Still Feel Good|with Notnice
+2017|Up Forever|
+2017|El Chapo|with Notnice
+2017|Anytime|
+2017|Addicted|
+2017|Family|
+2017|Dem Wah Fi Know|
+2017|Rich & Bad|
+2017|New Money|with Louie Vito
+2018|Bullet Proof|
+2018|Weed Settingz|with Louie Vito
+2018|My Type|
+2018|Inviolable|
+2018|Steamy|with Jah Vinci
+2018|Silence|
+2019|Best / Blessed|
+2019|When You Wine Like That|
+2019|V.S.O.P.|
+2019|Trigga Play|with Louie Vito
+2019|Nuh Bwoy Can't Box Mi|
+2019|ReDress|solo or with Dunw3II
+2019|Unstoppable|with Dunw3II
+2019|Trouble Deh Deh|with Dunw3II
+2019|Level Up|
+2019|Sicario|with Notnice
+2019|Goals|
+2019|5 Bills|
+2019|Traumatized|
+2019|Victoria Secret|with Dunw3II
+2019|Party Business|
+2019|Go Nana|with Richie Stephens
+2019|I'm Blessed with Life|
+2019|Baby Yuh Tight|
+2019|New Found Love|
+2019|Irreplaceable|
+2019|Billions|featuring Quada
+2019|Money Heist|
+2019|2 Cups|with Stay Flee Get Lizzy, Fredo and Tory Lanez
+2020|Sex on the River|
+2020|Block Traffic|
+2020|Mamakita|
+2020|Here to Stay|
+2020|Buzz|
+2020|Twist & Turn|featuring Drake and PARTYNEXTDOOR
+2020|Cream|with Frahcess One
+2020|Rich Symptom|with Furnace
+2021|Relevant|
+2021|Medal|
+2021|Jah Love|with Zamunda and Dre Island
+2021|Win|
+2021|Memory|
+2021|Survivor|
+2021|Wine All Day|
+2021|Find Dem|
+2021|Pool Party|with 6n
+2021|Blessings|with Bakersteez
+2021|Live Some Life|
+2021|Superior|with Anju Blaxx
+2021|Levels|
+2021|El Gringo|
+2021|Money Speak|
+2022|Elevate|with Imeru Tafari
+2022|Skeleton Cartier|
+2022|Cocaine Money|
+2022|One Way|
+2022|Next to Me|featuring Toni-Ann Singh
+2022|Set It|`;
+
+
+/* =====================================
+   09. PARSE SONG RECORDS
+===================================== */
+
+function createSlug(text) {
+
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g,"-")
+    .replace(/^-|-$/g,"");
+
+}
+
+const singles = SINGLE_ROWS.trim()
+  .split(/\r?\n/)
+  .map((row,index) => {
+
+    const [year,title,credit = ""] = row.split("|");
+
+    return {
+      id: String(index + 1).padStart(3,"0") +
+          "-" + createSlug(title),
+
+      number: index + 1,
+
+      year: Number(year),
+
+      title: title.trim(),
+
+      credit: credit.trim(),
+
+      category: "lead-artist"
+    };
+
+  })
+  .filter(song =>
+    Number.isFinite(song.year) &&
+    song.title.length > 0
+  );
+
+
+/* =====================================
+   10. CHECK DATASET INTEGRITY
+===================================== */
+
+const EXPECTED_TOTAL = 151;
+
+if (singles.length !== EXPECTED_TOTAL) {
+
+  console.error(
+    "Catalogue count mismatch:",
+    singles.length,
+    "expected:",
+    EXPECTED_TOTAL
+  );
+
+}
+
+document.getElementById("totalSongs")
+  .textContent = singles.length;
+
+
+/* =====================================
+   11. DOM ELEMENTS
+===================================== */
+
+const singlesGrid =
+  document.getElementById("singlesGrid");
+
+const songSearch =
+  document.getElementById("songSearch");
+
+const yearFilter =
+  document.getElementById("yearFilter");
+
+const sortFilter =
+  document.getElementById("sortFilter");
+
+const resultsText =
+  document.getElementById("resultsText");
+
+const pagination =
+  document.getElementById("pagination");
+
+const filterButtons =
+  document.querySelectorAll(".filter-btn");
+
+
+/* =====================================
+   12. STATE
+===================================== */
+
+let selectedPeriod = "all";
+
+let currentPage = 1;
+
+const PAGE_SIZE = 24;
+
+
+/* =====================================
+   13. BUILD YEAR FILTER
+===================================== */
+
+const years = [
+  ...new Set(singles.map(song => song.year))
+].sort((a,b) => a-b);
+
+years.forEach(year => {
+
+  const option =
+    document.createElement("option");
+
+  option.value = year;
+
+  option.textContent = year;
+
+  yearFilter.appendChild(option);
+
+});
+
+
+/* =====================================
+   14. MOBILE MENU
+===================================== */
+
+const menuToggle =
+  document.getElementById("menuToggle");
+
+const navLinks =
+  document.getElementById("navLinks");
+
+menuToggle.addEventListener("click",() => {
+
+  const open =
+    navLinks.classList.toggle("open");
+
+  menuToggle.setAttribute(
+    "aria-expanded",
+    open
+  );
+
+  menuToggle.innerHTML = open
+    ? '<i class="fa-solid fa-xmark"></i>'
+    : '<i class="fa-solid fa-bars"></i>';
+
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+
+  link.addEventListener("click",() => {
+
+    navLinks.classList.remove("open");
+
+    menuToggle.setAttribute(
+      "aria-expanded",
+      "false"
+    );
+
+    menuToggle.innerHTML =
+      '<i class="fa-solid fa-bars"></i>';
+
+  });
+
+});
+
+
+/* =====================================
+   15. PERIOD FILTER LOGIC
+===================================== */
+
+function matchesPeriod(year) {
+
+  if (selectedPeriod === "all") {
+    return true;
+  }
+
+  const [start,end] =
+    selectedPeriod.split("-").map(Number);
+
+  return year >= start && year <= end;
+
+}
+
+
+/* =====================================
+   16. SEARCH AND FILTER
+===================================== */
+
+function getFilteredSongs() {
+
+  const query =
+    songSearch.value.trim().toLowerCase();
+
+  const selectedYear =
+    yearFilter.value;
+
+  let results = singles.filter(song => {
+
+    const searchable = [
+      song.title,
+      song.year,
+      song.credit,
+      song.category
+    ].join(" ").toLowerCase();
+
+    const matchesSearch =
+      searchable.includes(query);
+
+    const matchesYear =
+      selectedYear === "all" ||
+      String(song.year) === selectedYear;
+
+    const matchesSelectedPeriod =
+      matchesPeriod(song.year);
+
+    return (
+      matchesSearch &&
+      matchesYear &&
+      matchesSelectedPeriod
+    );
+
+  });
+
+  const sorting = sortFilter.value;
+
+  if (sorting === "newest") {
+
+    results.sort((a,b) =>
+      b.year-a.year || b.number-a.number
+    );
+
+  } else if (sorting === "az") {
+
+    results.sort((a,b) =>
+      a.title.localeCompare(b.title)
+    );
+
+  } else if (sorting === "za") {
+
+    results.sort((a,b) =>
+      b.title.localeCompare(a.title)
+    );
+
+  } else {
+
+    results.sort((a,b) =>
+      a.number-b.number
+    );
+
+  }
+
+  return results;
+
+}
+
+
+/* =====================================
+   17. CREATE YOUTUBE LINKS
+===================================== */
+
+function makeYouTubeLink(song) {
+
+  const searchTerm =
+    `Popcaan ${song.title} official music`;
+
+  return (
+    "https://www.youtube.com/results?search_query=" +
+    encodeURIComponent(searchTerm)
+  );
+
+}
+
+
+/* =====================================
+   18. BUILD SONG CARD SAFELY
+===================================== */
+
+function createSongCard(song) {
+
+  const card =
+    document.createElement("article");
+
+  card.className = "song-card";
+
+  const number =
+    document.createElement("div");
+
+  number.className = "song-number";
+
+  number.textContent =
+    String(song.number).padStart(3,"0");
+
+
+  const content =
+    document.createElement("div");
+
+  content.className = "song-content";
+
+
+  const title =
+    document.createElement("h3");
+
+  title.textContent = song.title;
+
+
+  const year =
+    document.createElement("div");
+
+  year.className = "song-year";
+
+  year.textContent = song.year;
+
+
+  content.append(title,year);
+
+
+  if (song.credit) {
+
+    const credit =
+      document.createElement("p");
+
+    credit.className = "song-credit";
+
+    credit.textContent = song.credit;
+
+    content.appendChild(credit);
+
+  }
+
+
+  const badge =
+    document.createElement("span");
+
+  badge.className = "song-type";
+
+  badge.textContent = "LEAD ARTIST SINGLE";
+
+  content.appendChild(badge);
+
+
+  const youtube =
+    document.createElement("a");
+
+  youtube.className = "youtube-btn";
+
+  youtube.href = makeYouTubeLink(song);
+
+  youtube.target = "_blank";
+
+  youtube.rel = "noopener noreferrer";
+
+  youtube.title =
+    "Find " + song.title + " on YouTube";
+
+  youtube.setAttribute(
+    "aria-label",
+    "Search for " + song.title + " on YouTube"
+  );
+
+  youtube.innerHTML =
+    '<i class="fa-brands fa-youtube"></i>';
+
+
+  card.append(number,content,youtube);
+
+  return card;
+
+}
+
+
+/* =====================================
+   19. PAGINATION BUTTON
+===================================== */
+
+function addPageButton(label,page,active=false,disabled=false) {
+
+  const button =
+    document.createElement("button");
+
+  button.className =
+    "page-btn" + (active ? " active" : "");
+
+  button.textContent = label;
+
+  button.disabled = disabled;
+
+  button.addEventListener("click",() => {
+
+    currentPage = page;
+
+    renderSingles();
+
+    document.getElementById("library")
+      .scrollIntoView({
+        behavior:"smooth",
+        block:"start"
+      });
+
+  });
+
+  pagination.appendChild(button);
+
+}
+
+
+/* =====================================
+   20. BUILD PAGINATION
+===================================== */
+
+function renderPagination(totalPages) {
+
+  pagination.innerHTML = "";
+
+  if (totalPages <= 1) return;
+
+
+  addPageButton(
+    "‹",
+    currentPage-1,
+    false,
+    currentPage === 1
+  );
+
+
+  let pageNumbers = [];
+
+  for (let i=1; i<=totalPages; i++) {
+
+    if (
+      i === 1 ||
+      i === totalPages ||
+      Math.abs(i-currentPage) <= 1
+    ) {
+
+      pageNumbers.push(i);
+
+    }
+
+  }
+
+  let last = 0;
+
+  pageNumbers.forEach(page => {
+
+    if (page-last > 1) {
+
+      const dots =
+        document.createElement("span");
+
+      dots.className = "page-ellipsis";
+
+      dots.textContent = "...";
+
+      pagination.appendChild(dots);
+
+    }
+
+    addPageButton(
+      String(page),
+      page,
+      page === currentPage
+    );
+
+    last = page;
+
+  });
+
+
+  addPageButton(
+    "›",
+    currentPage+1,
+    false,
+    currentPage === totalPages
+  );
+
+}
+
+
+/* =====================================
+   21. DISPLAY SINGLES
+===================================== */
+
+function renderSingles() {
+
+  const filtered =
+    getFilteredSongs();
+
+  const total =
+    filtered.length;
+
+  const totalPages =
+    Math.ceil(total/PAGE_SIZE);
+
+  if (currentPage > totalPages) {
+    currentPage = Math.max(1,totalPages);
+  }
+
+  const start =
+    (currentPage-1)*PAGE_SIZE;
+
+  const visible =
+    filtered.slice(start,start+PAGE_SIZE);
+
+
+  singlesGrid.innerHTML = "";
+
+
+  if (visible.length === 0) {
+
+    const empty =
+      document.createElement("div");
+
+    empty.className = "empty-state";
+
+    empty.innerHTML =
+      '<i class="fa-solid fa-music"></i>' +
+      '<h3>No matching songs found</h3>' +
+      '<p>Try another song title or release year.</p>';
+
+    singlesGrid.appendChild(empty);
+
+  } else {
+
+    visible.forEach(song => {
+
+      singlesGrid.appendChild(
+        createSongCard(song)
+      );
+
+    });
+
+  }
+
+
+  const firstResult =
+    total === 0 ? 0 : start+1;
+
+  const lastResult =
+    Math.min(start+PAGE_SIZE,total);
+
+
+  resultsText.innerHTML = `
+    Showing <strong>${firstResult}–${lastResult}</strong>
+    of <strong>${total}</strong> matching singles
+    · Page ${total === 0 ? 0 : currentPage}/${totalPages}
+  `;
+
+
+  renderPagination(totalPages);
+
+}
+
+
+/* =====================================
+   22. FILTER EVENT HANDLERS
+===================================== */
+
+filterButtons.forEach(button => {
+
+  button.addEventListener("click",() => {
+
+    filterButtons.forEach(item => {
+      item.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    selectedPeriod = button.dataset.period;
+
+    currentPage = 1;
+
+    renderSingles();
+
+  });
+
+});
+
+
+/* =====================================
+   23. SEARCH EVENT HANDLERS
+===================================== */
+
+songSearch.addEventListener("input",() => {
+
+  currentPage = 1;
+
+  renderSingles();
+
+});
+
+document.getElementById("searchButton")
+  .addEventListener("click",() => {
+
+    currentPage = 1;
+
+    renderSingles();
+
+  });
+
+songSearch.addEventListener("keydown",event => {
+
+  if (event.key === "Enter") {
+
+    currentPage = 1;
+
+    renderSingles();
+
+  }
+
+});
+
+
+/* =====================================
+   24. YEAR AND SORT HANDLERS
+===================================== */
+
+yearFilter.addEventListener("change",() => {
+
+  currentPage = 1;
+
+  renderSingles();
+
+});
+
+sortFilter.addEventListener("change",() => {
+
+  currentPage = 1;
+
+  renderSingles();
+
+});
+
+
+/* =====================================
+   25. RESET FILTERS
+===================================== */
+
+document.getElementById("clearFilters")
+  .addEventListener("click",() => {
+
+    songSearch.value = "";
+
+    yearFilter.value = "all";
+
+    sortFilter.value = "oldest";
+
+    selectedPeriod = "all";
+
+    currentPage = 1;
+
+    filterButtons.forEach(button => {
+
+      button.classList.toggle(
+        "active",
+        button.dataset.period === "all"
+      );
+
+    });
+
+    renderSingles();
+
+  });
+
+
+/* =====================================
+   26. OPTIONAL SHAREABLE SEARCH
+===================================== */
+
+// Example:
+// singles.html?q=Everything%20Nice
+
+const urlParams =
+  new URLSearchParams(window.location.search);
+
+const initialSearch =
+  urlParams.get("q");
+
+if (initialSearch) {
+
+  songSearch.value = initialSearch;
+
+}
+
+
+/* =====================================
+   27. INITIALIZE PAGE
+===================================== */
+
+renderSingles();
+
+console.log(
+  "POPCAAN MUSIC WORLD - SINGLES PAGE READY"
+);
+
+console.log(
+  "Total catalogue entries:",
+  singles.length
+);
+
+console.log(
+  "Official artist channel:",
+  "https://www.youtube.com/@PopcaanMusic"
+);
+
+</script>
+
+</body>
+</html>

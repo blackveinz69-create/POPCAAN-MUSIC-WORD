@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Explore Popcaan's newest releases, official music videos, audio uploads and visualizers in POPCAAN MUSIC WORLD.">
+<title>Latest Releases | POPCAAN MUSIC WORLD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<style>
+:root{--bg:#080b10;--surface:#101620;--surface2:#151e2a;--border:rgba(255,255,255,.09);--lime:#b7f34a;--blue:#3977ff;--cyan:#54e2db;--white:#f5f7fb;--muted:#929cab;--heading:'Space Grotesk',sans-serif;--body:'Inter',sans-serif;--code:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}body{background:var(--bg);color:var(--white);font-family:var(--body);overflow-x:hidden}a{color:inherit;text-decoration:none}button,input,select{font:inherit}button{cursor:pointer}img{max-width:100%;display:block}.container{width:min(1300px,90%);margin:auto}.section{padding:82px 0}.tag{display:block;color:var(--lime);font:10px var(--code);letter-spacing:2px;margin-bottom:15px}.heading{font:700 clamp(30px,5vw,51px)/1.12 var(--heading);margin-bottom:14px}.heading span{color:var(--lime)}.description{max-width:720px;color:var(--muted);font-size:13px;line-height:1.9}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 19px;border-radius:5px;font-size:11px;font-weight:800;border:1px solid transparent;transition:.25s}.btn-primary{background:var(--lime);color:#080b10}.btn-primary:hover{background:#fff;transform:translateY(-3px)}.btn-outline{background:rgba(255,255,255,.04);color:#fff;border-color:var(--border)}.btn-outline:hover{border-color:var(--lime);color:var(--lime)}
+header{height:82px;position:sticky;top:0;z-index:1000;background:rgba(8,11,16,.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}.navbar{width:min(1400px,92%);height:100%;margin:auto;display:flex;align-items:center;justify-content:space-between}.brand{font:800 21px var(--heading);letter-spacing:-1px}.brand span{color:var(--lime)}.brand small{display:block;color:var(--muted);font:8px var(--code);letter-spacing:3px}.nav-links{display:flex;align-items:center;gap:19px}.nav-links a{color:#b5bdc9;font-size:10px;font-weight:700;transition:.25s}.nav-links a:hover,.nav-links a.active{color:var(--lime)}.nav-cta{padding:11px 14px;background:var(--lime);color:#080b10!important;border-radius:4px}.menu-toggle{display:none;background:none;border:0;color:#fff;font-size:23px}
+.hero{min-height:565px;display:flex;align-items:center;position:relative;overflow:hidden;background:linear-gradient(90deg,#080b10 5%,rgba(8,11,16,.92) 46%,rgba(8,11,16,.35)),linear-gradient(0deg,#080b10,transparent 75%),url('https://i.ytimg.com/vi/acfE__aYEbo/maxresdefault.jpg') right center/cover no-repeat}.hero:before{content:"";position:absolute;width:440px;height:440px;background:var(--blue);filter:blur(180px);opacity:.16;left:-200px}.hero-content{width:min(1250px,88%);margin:auto;position:relative;z-index:2;animation:rise .8s ease}.crumb{font:10px var(--code);color:var(--muted);margin-bottom:24px}.crumb a{color:var(--lime)}.hero-label{display:inline-flex;align-items:center;gap:9px;padding:10px 14px;border:1px solid rgba(183,243,74,.25);background:rgba(183,243,74,.08);border-radius:30px;color:var(--lime);font:10px var(--code)}.dot{width:7px;height:7px;background:var(--lime);border-radius:50%;box-shadow:0 0 12px var(--lime);animation:pulse 1.5s infinite}.hero h1{font:700 clamp(58px,10vw,112px)/.96 var(--heading);letter-spacing:-5px;margin:28px 0 20px}.hero h1 span{color:var(--lime)}.hero p{max-width:620px;color:#c1c9d4;font-size:14px;line-height:1.9;margin-bottom:27px}.hero-actions{display:flex;flex-wrap:wrap;gap:11px}.hero-note{margin-top:22px;color:#8491a2;font:9px var(--code);letter-spacing:.5px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:-18px;position:relative;z-index:5}.stat{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:21px;transition:.25s}.stat:hover{transform:translateY(-4px);border-color:var(--lime)}.stat i{color:var(--lime);font-size:19px;margin-bottom:12px}.stat h2{font:700 27px var(--heading)}.stat p{font:9px var(--code);color:var(--muted);margin-top:5px}
+.spotlight{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:stretch;margin-top:27px}.spotlight-copy,.spotlight-art{border:1px solid var(--border);background:var(--surface);border-radius:10px;overflow:hidden}.spotlight-copy{padding:clamp(22px,4vw,45px);display:flex;flex-direction:column;justify-content:center}.release-date{font:10px var(--code);color:var(--cyan);letter-spacing:1px;margin-bottom:13px}.spotlight-copy h3{font:700 clamp(30px,5vw,54px)/1 var(--heading);margin-bottom:13px}.spotlight-copy p{color:var(--muted);font-size:12px;line-height:1.9;max-width:540px}.spotlight-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:23px}.spotlight-art{min-height:300px;position:relative;display:grid;place-items:center;background:radial-gradient(circle at 75% 20%,rgba(57,119,255,.45),transparent 35%),radial-gradient(circle at 20% 80%,rgba(183,243,74,.16),transparent 40%),linear-gradient(135deg,#182536,#070a0f)}.spotlight-art:before,.spotlight-art:after{content:"";position:absolute;border:1px solid rgba(183,243,74,.25);border-radius:50%;width:260px;height:260px}.spotlight-art:after{width:205px;height:205px;border-color:rgba(84,226,219,.25)}.spotlight-art strong{font:700 clamp(80px,15vw,150px)/1 var(--heading);color:var(--lime);text-shadow:0 0 48px rgba(183,243,74,.25);z-index:1}.spotlight-art small{position:absolute;bottom:19px;right:20px;font:9px var(--code);color:#b8c4d1;letter-spacing:2px}
+.player-section{padding-top:85px}.player-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(240px,.7fr);gap:18px;margin-top:28px}.player-shell{border:1px solid var(--border);border-radius:10px;overflow:hidden;background:#000;min-width:0}.player-shell iframe{width:100%;aspect-ratio:16/9;display:block;border:0;background:#000}.player-placeholder{aspect-ratio:16/9;display:grid;place-items:center;text-align:center;padding:25px;background:radial-gradient(circle at 80% 15%,rgba(57,119,255,.32),transparent 40%),linear-gradient(135deg,#172336,#080b10)}.player-placeholder i{font-size:48px;color:var(--lime);margin-bottom:15px}.player-placeholder h3{font:600 21px var(--heading);margin-bottom:8px}.player-placeholder p{max-width:420px;color:var(--muted);font-size:12px;line-height:1.8}.player-meta{padding:15px;background:var(--surface)}.player-meta h3{font:600 16px var(--heading);margin-bottom:5px}.player-meta p{font:9px var(--code);color:var(--lime)}.now-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px;display:flex;flex-direction:column;justify-content:space-between}.now-art{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:7px;background:var(--surface2);margin-bottom:15px}.now-card h3{font:600 19px var(--heading);margin-bottom:6px}.now-card p{font-size:11px;color:var(--muted);line-height:1.7}.now-card .btn{width:100%;margin-top:17px}
+.library{background:#0c1119;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}.search{flex:1;min-width:240px;display:flex;overflow:hidden;background:var(--surface);border:1px solid var(--border);border-radius:6px}.search input{flex:1;min-width:0;padding:15px;background:transparent;color:#fff;border:0;outline:0;font-size:12px}.search input::placeholder{color:#697587}.search button{padding:0 18px;background:var(--lime);border:0;color:#080b10}.select{min-height:48px;padding:0 13px;background:var(--surface);color:#fff;border:1px solid var(--border);border-radius:6px;outline:0;font-size:10px}.select option{background:var(--surface)}.filters{display:flex;flex-wrap:wrap;gap:8px;margin:19px 0}.filter{padding:10px 14px;border:1px solid var(--border);border-radius:30px;background:var(--surface);color:#b5bdc9;font-size:9px;font-weight:800}.filter.active,.filter:hover{background:var(--lime);color:#080b10;border-color:var(--lime)}.statusbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:17px 0;margin-bottom:19px;border-bottom:1px solid var(--border)}.statusbar p{font-size:11px;color:var(--muted)}.statusbar strong{color:var(--lime)}.reset{border:0;background:none;color:var(--lime);font-size:10px;font-weight:800}.latest-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.song-card{min-width:0;overflow:hidden;background:var(--surface);border:1px solid var(--border);border-radius:9px;transition:transform .25s,border-color .25s,box-shadow .25s;animation:rise .35s ease both}.song-card:hover{transform:translateY(-6px);border-color:var(--lime);box-shadow:0 17px 35px rgba(0,0,0,.3)}.cover-wrap{position:relative;aspect-ratio:16/10;overflow:hidden;background:radial-gradient(circle at 80% 15%,rgba(57,119,255,.45),transparent 42%),linear-gradient(135deg,#182436,#080b10)}.cover{width:100%;height:100%;object-fit:cover;transition:transform .45s}.song-card:hover .cover{transform:scale(1.06)}.cover-fallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;color:var(--lime);font:700 23px var(--heading);letter-spacing:1px}.cover-fallback small{font:9px var(--code);color:#b9c4d0;margin-top:10px;letter-spacing:2px}.card-badge{position:absolute;top:10px;left:10px;padding:6px 8px;background:rgba(0,0,0,.75);border-radius:4px;color:#fff;font:8px var(--code);z-index:2}.card-date{position:absolute;right:10px;top:10px;padding:6px 8px;background:rgba(0,0,0,.75);border-radius:4px;color:var(--cyan);font:8px var(--code);z-index:2}.play-cover{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.06);border:0;color:#fff;font-size:43px;text-shadow:0 3px 20px #000;opacity:.9;transition:.2s}.play-cover:hover{color:var(--lime);transform:scale(1.08)}.song-info{padding:14px}.song-info h3{font:600 14px/1.4 var(--heading);margin-bottom:6px;overflow-wrap:anywhere}.song-info p{font:9px var(--code);color:var(--muted);line-height:1.7}.song-actions{display:flex;gap:7px;margin-top:13px}.song-actions button,.song-actions a{flex:1;min-width:0;min-height:35px;display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 5px;background:rgba(183,243,74,.07);border:1px solid rgba(183,243,74,.18);border-radius:4px;color:var(--lime);font-size:9px;font-weight:800}.song-actions button:hover,.song-actions a:hover{background:var(--lime);color:#080b10}.empty{grid-column:1/-1;padding:45px 20px;text-align:center;color:var(--muted);border:1px dashed var(--border);border-radius:9px}.empty i{display:block;color:var(--lime);font-size:32px;margin-bottom:12px}.pagination{display:flex;justify-content:center;align-items:center;gap:7px;flex-wrap:wrap;margin-top:30px}.pagination button{min-width:38px;height:38px;border:1px solid var(--border);border-radius:4px;background:var(--surface);color:#fff;font-size:10px}.pagination button.active,.pagination button:hover{background:var(--lime);color:#080b10;border-color:var(--lime)}.pagination button:disabled{opacity:.35;cursor:not-allowed}
+.api-panel{margin-top:35px;padding:24px;background:var(--surface);border:1px solid rgba(183,243,74,.22);border-radius:9px}.api-panel h3{font:600 18px var(--heading);margin-bottom:10px}.api-panel h3 i{color:var(--lime);margin-right:8px}.api-panel p{font-size:11px;line-height:1.85;color:var(--muted)}.api-actions{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0 10px}.api-actions input{flex:1;min-width:240px;padding:14px;background:#080b10;border:1px solid var(--border);border-radius:5px;color:#fff;font-size:11px;outline:0}.api-actions input:focus{border-color:var(--lime)}.api-actions button{padding:0 18px;min-height:45px;background:var(--lime);border:0;border-radius:5px;color:#080b10;font-size:10px;font-weight:900}.api-actions button:disabled{opacity:.55;cursor:wait}.api-status{color:var(--cyan)!important}.api-note{font-size:10px!important;margin-top:8px}.source-box{display:flex;align-items:center;justify-content:space-between;gap:25px;padding:30px;background:linear-gradient(120deg,#131e2c,#0e141d);border:1px solid var(--border);border-radius:10px}.source-box h2{font:700 clamp(25px,4vw,40px) var(--heading);margin-bottom:10px}.source-box p{max-width:720px;color:var(--muted);font-size:12px;line-height:1.9}.source-icon{font-size:65px;color:var(--lime);opacity:.9}.more-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:24px}.more-link{padding:20px;background:var(--surface);border:1px solid var(--border);border-radius:7px;transition:.25s}.more-link:hover{border-color:var(--lime);transform:translateY(-4px)}.more-link i{color:var(--lime);font-size:18px;margin-bottom:12px}.more-link h3{font:600 13px var(--heading);margin-bottom:5px}.more-link p{font:8px var(--code);color:var(--muted)}
+footer{padding:55px 0 20px;background:#06080c;border-top:1px solid var(--border)}.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}.footer-description{max-width:430px;margin-top:15px;color:var(--muted);font-size:11px;line-height:1.9}.footer-column h4{font:10px var(--code);color:var(--lime);letter-spacing:1px;margin-bottom:15px}.footer-column a{display:block;color:#aab4c2;font-size:11px;margin:10px 0}.footer-column a:hover{color:var(--lime)}.footer-bottom{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;border-top:1px solid var(--border);margin-top:30px;padding-top:18px;color:#687586;font:8px var(--code);letter-spacing:1px}.float-youtube{position:fixed;bottom:22px;right:22px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#ff2424;color:white;font-size:21px;z-index:900;box-shadow:0 8px 25px #0008}.float-youtube:hover{transform:translateY(-4px)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}@keyframes pulse{50%{opacity:.35;transform:scale(.8)}}
+@media(max-width:1050px){.nav-links{gap:12px}.nav-links a{font-size:9px}.latest-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.more-grid{grid-template-columns:repeat(3,1fr)}}@media(max-width:800px){.menu-toggle{display:block}.nav-links{position:absolute;display:none;top:81px;left:0;width:100%;padding:20px 5%;background:#080b10;border-bottom:1px solid var(--border);flex-direction:column;align-items:flex-start;gap:18px}.nav-links.show{display:flex}.nav-links a{font-size:11px}.hero{min-height:510px;background-position:62% center}.hero h1{letter-spacing:-3px}.stats{grid-template-columns:repeat(3,1fr)}.spotlight{grid-template-columns:1fr}.spotlight-art{min-height:230px}.player-layout{grid-template-columns:1fr}.now-card{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center}.now-art{grid-row:span 2;margin:0}.now-card .btn{grid-column:2;margin-top:0}.latest-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.footer-grid{grid-template-columns:1fr 1fr}.footer-grid>div:first-child{grid-column:1/-1}}@media(max-width:520px){.section{padding:60px 0}.container{width:92%}.hero{min-height:470px}.hero h1{font-size:60px}.stats{grid-template-columns:1fr;gap:9px;margin-top:12px}.stat{padding:15px;display:flex;align-items:center;gap:14px}.stat i{margin:0}.stat h2{font-size:22px}.spotlight-copy{padding:23px}.latest-grid{gap:10px}.song-info{padding:11px}.song-info h3{font-size:12px}.song-actions{flex-direction:column}.song-actions button,.song-actions a{width:100%}.filters{gap:6px}.filter{padding:9px 10px;font-size:8px}.more-grid{grid-template-columns:repeat(2,1fr)}.footer-grid{grid-template-columns:1fr}.footer-grid>div:first-child{grid-column:auto}.source-box{align-items:flex-start}.source-icon{font-size:36px}.footer-bottom{flex-direction:column}.now-card{grid-template-columns:90px 1fr;padding:13px}}
+</style>
+</head>
+<body>
+<header>
+  <nav class="navbar">
+    <a href="index.html" class="brand">POPCAAN<span>.</span><small>MUSIC WORLD</small></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">HOME</a><a href="album.html">ALBUMS</a><a href="singles.html">SINGLES</a><a href="featured.html">FEATURED</a><a href="videos.html">VIDEOS</a><a href="audio.html">AUDIO</a><a href="latestet.html" class="active">LATEST</a>
+    </div>
+  </nav>
+</header>
+<main>
+<section class="hero">
+  <div class="hero-content">
+    <div class="crumb"><a href="index.html">HOME</a> / LATEST RELEASES</div>
+    <div class="hero-label"><span class="dot"></span> FRESH RELEASES · UNRULY SOUND</div>
+    <h1>THE <span>LATEST.</span></h1>
+    <p>Stay close to every new Popcaan drop. Discover recent singles, official music videos, audio releases and visualizers, with each video card using its own YouTube thumbnail.</p>
+    <div class="hero-actions"><a href="#latestLibrary" class="btn btn-primary"><i class="fa-solid fa-bolt"></i> EXPLORE NEW MUSIC</a><a href="audio.html" class="btn btn-outline"><i class="fa-solid fa-headphones"></i> OPEN AUDIO LIBRARY</a></div>
+    <div class="hero-note">LIVE CATALOGUE · OFFICIAL UPLOADS · NEWEST FIRST</div>
+  </div>
+</section>
+<div class="container">
+  <div class="stats">
+    <div class="stat"><i class="fa-solid fa-calendar-day"></i><div><h2>2026</h2><p>RECENT RELEASE YEAR</p></div></div>
+    <div class="stat"><i class="fa-solid fa-images"></i><div><h2>UNIQUE</h2><p>VIDEO THUMBNAILS PER CARD</p></div></div>
+    <div class="stat"><i class="fa-solid fa-cloud-arrow-down"></i><div><h2>500+</h2><p>CATALOGUE TARGET · API-LOADED</p></div></div>
+  </div>
+</div>
+<section class="section" id="featuredLatest">
+  <div class="container">
+    <span class="tag">// 01. MOST RECENT STREAMING RELEASE</span>
+    <h2 class="heading">FRESH OFF <span>THE PRESS.</span></h2>
+    <p class="description">The latest release currently listed on Popcaan's Apple Music artist page is shown here. Open the official streaming page to listen.</p>
+    <div class="spotlight">
+      <div class="spotlight-copy">
+        <span class="release-date">DECEMBER 18, 2026 · NEW SINGLE</span>
+        <h3>DEDANS.</h3>
+        <p>Popcaan's latest listed single at the time this page was prepared. This is a one-track 2026 release. The streaming link opens its Apple Music release page.</p>
+        <div class="spotlight-actions"><a class="btn btn-primary" href="https://music.apple.com/us/album/dedans-single/6846090491" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-music"></i> LISTEN ON APPLE MUSIC</a><a class="btn btn-outline" href="https://www.youtube.com/@PopcaanMusic" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube"></i> OFFICIAL YOUTUBE</a></div>
+      </div>
+      <div class="spotlight-art" aria-label="Dedans latest release artwork placeholder"><strong>D.</strong><small>POPCAAN · LATEST DROP</small></div>
+    </div>
+  </div>
+</section>
+<section class="section player-section" id="latestPlayerSection">
+  <div class="container">
+    <span class="tag">// 02. OFFICIAL VIDEO PLAYER</span>
+    <h2 class="heading">PLAY THE <span>NEW SOUND.</span></h2>
+    <p class="description">Select any music-video card below to play it here. Playback is provided by YouTube; this fan page does not host or download the music.</p>
+    <div class="player-layout">
+      <div class="player-shell" id="playerShell"><div class="player-placeholder" id="playerPlaceholder"><div><i class="fa-solid fa-circle-play"></i><h3>Choose a new release</h3><p>Select a video card to load the official YouTube player here.</p></div></div></div>
+      <aside class="now-card">
+        <img class="now-art" id="nowArt" src="https://i.ytimg.com/vi/acfE__aYEbo/hqdefault.jpg" alt="Popcaan latest video thumbnail">
+        <div><span class="tag">NOW SELECTED</span><h3 id="nowTitle">Where Would I Be</h3><p id="nowMeta">Popcaan · Official Video · 2026</p></div>
+        <a id="openYoutube" class="btn btn-primary" href="https://www.youtube.com/watch?v=acfE__aYEbo" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube"></i> OPEN ON YOUTUBE</a>
+      </aside>
+    </div>
+  </div>
+</section>
+<section class="section library" id="latestLibrary">
+  <div class="container">
+    <span class="tag">// 03. LATEST MUSIC COLLECTION</span>
+    <h2 class="heading">NEW DROPS <span>& VIDEOS.</span></h2>
+    <p class="description">Start with the recently identified videos below, then connect the YouTube Data API to retrieve a much larger, date-sorted catalogue of public music uploads from Popcaan's official channel. Each loaded item receives its own thumbnail from its own video ID.</p>
+    <div class="toolbar">
+      <div class="search"><input id="latestSearch" type="search" placeholder="Search a song, collaborator or year..." aria-label="Search latest songs"><button id="searchButton" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button></div>
+      <select class="select" id="yearFilter" aria-label="Filter by year"><option value="all">ALL YEARS</option><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option></select>
+      <select class="select" id="sortFilter" aria-label="Sort latest music"><option value="newest">NEWEST FIRST</option><option value="oldest">OLDEST FIRST</option><option value="az">TITLE A–Z</option></select>
+    </div>
+    <div class="filters">
+      <button class="filter active" data-filter="all">ALL LATEST</button><button class="filter" data-filter="video">MUSIC VIDEOS</button><button class="filter" data-filter="audio">OFFICIAL AUDIO</button><button class="filter" data-filter="visualizer">VISUALIZERS</button>
+    </div>
+    <div class="statusbar"><p id="resultsText" aria-live="polite">Showing the latest starter videos. Connect the API to load 500+ catalogue entries where available.</p><button class="reset" id="resetFilters"><i class="fa-solid fa-rotate-left"></i> RESET FILTERS</button></div>
+    <div class="latest-grid" id="latestGrid"></div>
+    <div class="pagination" id="pagination"></div>
+    <div class="api-panel">
+      <h3><i class="fa-solid fa-plug"></i> LOAD THE 500+ LATEST MUSIC CATALOGUE</h3>
+      <p>This connects to Popcaan's official YouTube uploads playlist and reads real public uploads, their dates and their individual thumbnails. The loader scans uploads in batches, identifies music-related uploads, and keeps the newest entries first. It can load up to 1,000 matching tracks/videos in this page; the actual count depends on what is publicly available on the channel. It will never manufacture missing song records.</p>
+      <div class="api-actions"><input id="apiKeyInput" type="password" autocomplete="off" placeholder="Paste your restricted YouTube Data API v3 key"><button id="connectApi"><i class="fa-solid fa-cloud-arrow-down"></i> LOAD LATEST CATALOGUE</button></div>
+      <p class="api-status" id="apiStatus">Starter videos ready. Add your YouTube Data API v3 key to retrieve the larger official catalogue.</p>
+      <p class="api-note">Important: a key used in front-end HTML can be seen by visitors. Restrict it to your website's HTTP referrers and to YouTube Data API v3 in Google Cloud. Do not use an unrestricted key. Use VS Code Live Server or a deployed website; direct file:// use may fail because of browser restrictions.</p>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="source-box"><div><span class="tag">// 04. FOLLOW THE OFFICIAL SOURCE</span><h2>STAY IN THE <span style="color:var(--lime)">UNRULY LOOP.</span></h2><p>For the newest video premiere, release announcements and official artist uploads, follow Popcaan's verified YouTube channel and check the official streaming catalogue.</p><br><a class="btn btn-primary" href="https://www.youtube.com/@PopcaanMusic" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube"></i> POPCAAN ON YOUTUBE</a> <a class="btn btn-outline" href="https://music.apple.com/us/artist/popcaan/1098276161" target="_blank" rel="noopener noreferrer">APPLE MUSIC PROFILE</a></div><i class="fa-brands fa-youtube source-icon"></i></div>
+  </div>
+</section>
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <span class="tag">// 05. KEEP EXPLORING THE SITE</span><h2 class="heading">MORE <span>COLLECTIONS.</span></h2>
+    <div class="more-grid">
+      <a class="more-link" href="album.html"><i class="fa-solid fa-compact-disc"></i><h3>ALBUMS</h3><p>PROJECT LIBRARY</p></a>
+      <a class="more-link" href="singles.html"><i class="fa-solid fa-music"></i><h3>SOLO SINGLES</h3><p>LEAD ARTIST TRACKS</p></a>
+      <a class="more-link" href="featured.html"><i class="fa-solid fa-users"></i><h3>FEATURED</h3><p>GUEST APPEARANCES</p></a>
+      <a class="more-link" href="videos.html"><i class="fa-solid fa-film"></i><h3>VIDEOS</h3><p>VIDEO DISCOVERY</p></a>
+      <a class="more-link" href="audio.html"><i class="fa-solid fa-headphones"></i><h3>AUDIO</h3><p>OFFICIAL AUDIO LIBRARY</p></a>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div><a href="index.html" class="brand">POPCAAN<span>.</span><small>MUSIC WORLD</small></a><p class="footer-description">An independent fan-made music discovery website celebrating Popcaan and Jamaican Dancehall. Music playback is linked to official or public streaming/video destinations. This website is not affiliated with the artist.</p></div>
+      <div class="footer-column"><h4>DISCOVER MUSIC</h4><a href="index.html">Home</a><a href="album.html">Albums</a><a href="singles.html">Solo Singles</a><a href="featured.html">Featured Songs</a><a href="videos.html">Music Videos</a><a href="audio.html">Audio Library</a><a href="latestet.html">Latest Releases</a></div>
+      <div class="footer-column"><h4>OFFICIAL LINKS</h4><a href="https://officialpopcaan.com/" target="_blank" rel="noopener noreferrer">Official Website</a><a href="https://www.youtube.com/@PopcaanMusic" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://music.apple.com/us/artist/popcaan/1098276161" target="_blank" rel="noopener noreferrer">Apple Music</a></div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 POPCAAN MUSIC WORLD</p><p>INDEPENDENT FAN PROJECT · NOT AFFILIATED WITH POPCAAN</p></div>
+  </div>
+</footer>
+<a href="https://www.youtube.com/@PopcaanMusic" target="_blank" rel="noopener noreferrer" class="float-youtube" aria-label="Popcaan YouTube"><i class="fa-brands fa-youtube"></i></a>
+<script>
+/* =====================================================
+   POPCAAN MUSIC WORLD - LATEST RELEASES
+   Starter videos are individually identified uploads.
+   The optional API loader fetches real channel uploads;
+   the catalogue count is never fabricated.
+===================================================== */
+const CHANNEL_ID = "UCYGHSw2kacL589nNX4l0fMg";
+const UPLOADS_PLAYLIST_ID = "UUYGHSw2kacL589nNX4l0fMg";
+const MAX_MATCHING_ITEMS = 1000;
+const MAX_UPLOADS_TO_SCAN = 2500;
+const PAGE_SIZE = 24;
+
+const starterItems = [
+  {id:"acfE__aYEbo",title:"Where Would I Be",publishedAt:"2026-11-25T00:00:00Z",kind:"video",source:"Popcaan Official Artist Channel"},
+  {id:"saR7BRlShHw",title:"Goodas Anthem",publishedAt:"2026-07-23T00:00:00Z",kind:"video",source:"Popcaan Official Artist Channel"},
+  {id:"iJg7NmMtm4Q",title:"Wine & Jiggle",publishedAt:"2026-06-19T00:00:00Z",kind:"video",source:"Popcaan Official Artist Channel"},
+  {id:"_tEZB0l42zQ",title:"Sunday (feat. Moyann)",publishedAt:"2026-04-24T00:00:00Z",kind:"video",source:"Popcaan Official Artist Channel"},
+  {id:"d0UdGKrvMno",title:"Life Still a Gwaan",publishedAt:"2026-04-17T00:00:00Z",kind:"video",source:"Popcaan Official Artist Channel"},
+  {id:"a4HWHeAkdgM",title:"Doom (with Xklusive)",publishedAt:"2026-03-28T00:00:00Z",kind:"video",source:"Popcaan Official Artist Channel"},
+  {id:"yTVrPLqajDg",title:"Billionaire Status",publishedAt:"2026-02-27T00:00:00Z",kind:"video",source:"Popcaan Official Artist Channel"},
+  {id:"dC0v8QDUSCU",title:"Never Come Down (with Cholita)",publishedAt:"2026-06-26T00:00:00Z",kind:"video",source:"Cholita official channel · Popcaan collaboration"}
+];
+let allItems = starterItems.map(item=>({...item,thumbnail:`https://i.ytimg.com/vi/${item.id}/hqdefault.jpg`}));
+let visibleItems = [...allItems];
+let currentPage = 1;
+let currentFilter = "all";
+let apiItemsLoaded = false;
+
+const $ = id => document.getElementById(id);
+const dateLabel = value => {
+  if(!value) return "DATE UNAVAILABLE";
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? "DATE UNAVAILABLE" : date.toLocaleDateString(undefined,{day:"2-digit",month:"short",year:"numeric"}).toUpperCase();
+};
+const yearOf = value => value ? new Date(value).getFullYear() : "";
+const classifyUpload = title => {
+  const t = (title || "").toLowerCase();
+  if(/behind the scenes|interview|podcast|reaction|album trailer|teaser|official trailer|documentary|vlog|tour recap|press conference/.test(t)) return "exclude";
+  if(/visuali[sz]er/.test(t)) return "visualizer";
+  if(/official audio|audio visual|official lyric|lyric video|lyrics|official audio/.test(t)) return "audio";
+  if(/official (music )?video|music video|\[official video\]|official video/.test(t)) return "video";
+  return "other";
+};
+function render(){
+  const query = $("latestSearch").value.trim().toLowerCase();
+  const year = $("yearFilter").value;
+  const sort = $("sortFilter").value;
+  visibleItems = allItems.filter(item=>{
+    const matchesText = !query || `${item.title} ${item.source||""} ${yearOf(item.publishedAt)}`.toLowerCase().includes(query);
+    const matchesYear = year === "all" || String(yearOf(item.publishedAt)) === year;
+    const matchesType = currentFilter === "all" || item.kind === currentFilter;
+    return matchesText && matchesYear && matchesType;
+  });
+  visibleItems.sort((a,b)=>{
+    if(sort === "az") return a.title.localeCompare(b.title);
+    const diff = new Date(a.publishedAt||0) - new Date(b.publishedAt||0);
+    return sort === "oldest" ? diff : -diff;
+  });
+  const pages = Math.max(1,Math.ceil(visibleItems.length/PAGE_SIZE));
+  currentPage = Math.min(currentPage,pages);
+  const start = (currentPage-1)*PAGE_SIZE;
+  const pageItems = visibleItems.slice(start,start+PAGE_SIZE);
+  $("resultsText").innerHTML = `Showing <strong>${pageItems.length ? start+1 : 0}–${Math.min(start+PAGE_SIZE,visibleItems.length)}</strong> of <strong>${visibleItems.length.toLocaleString()}</strong> matching items · ${allItems.length.toLocaleString()} total loaded`;
+  const grid = $("latestGrid");
+  grid.innerHTML = "";
+  if(!pageItems.length){
+    grid.innerHTML = `<div class="empty"><i class="fa-solid fa-music"></i>No releases match those filters. Try another search or reset the filters.</div>`;
+  } else {
+    pageItems.forEach((item,index)=>{
+      const card = document.createElement("article");
+      card.className = "song-card";
+      const kindLabel = item.kind === "video" ? "MUSIC VIDEO" : item.kind === "audio" ? "OFFICIAL AUDIO" : item.kind === "visualizer" ? "VISUALIZER" : "MUSIC UPLOAD";
+      const thumb = item.thumbnail || `https://i.ytimg.com/vi/${item.id}/hqdefault.jpg`;
+      const videoUrl = `https://www.youtube.com/watch?v=${encodeURIComponent(item.id)}`;
+      card.innerHTML = `
+        <div class="cover-wrap">
+          <span class="card-badge">${kindLabel}</span><span class="card-date">${dateLabel(item.publishedAt)}</span>
+          <img class="cover" src="${thumb}" alt="${escapeHTML(item.title)} music video thumbnail" loading="lazy" onerror="this.style.display='none'">
+          <button class="play-cover" type="button" aria-label="Play ${escapeHTML(item.title)}" data-play="${item.id}"><i class="fa-solid fa-circle-play"></i></button>
+        </div>
+        <div class="song-info"><h3>${escapeHTML(item.title)}</h3><p>POPCAAN · ${yearOf(item.publishedAt)||"YEAR N/A"} · ${escapeHTML(item.source||"Official channel upload")}</p>
+          <div class="song-actions"><button type="button" data-play="${item.id}"><i class="fa-solid fa-play"></i> PLAY HERE</button><a href="${videoUrl}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube"></i> YOUTUBE</a></div>
+        </div>`;
+      card.querySelectorAll("[data-play]").forEach(button=>button.addEventListener("click",()=>playItem(item)));
+      grid.appendChild(card);
+    });
+  }
+  renderPagination(pages);
+}
+function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));}
+function renderPagination(pages){
+  const container = $("pagination"); container.innerHTML = "";
+  if(pages <= 1) return;
+  const makeButton = (label,page,disabled=false,active=false)=>{
+    const btn=document.createElement("button"); btn.textContent=label; btn.disabled=disabled; if(active)btn.className="active";
+    btn.addEventListener("click",()=>{currentPage=page;render();$("latestLibrary").scrollIntoView({behavior:"smooth"});}); container.appendChild(btn);
+  };
+  makeButton("‹",Math.max(1,currentPage-1),currentPage===1);
+  const from=Math.max(1,currentPage-2),to=Math.min(pages,from+4);
+  for(let p=from;p<=to;p++)makeButton(String(p),p,false,p===currentPage);
+  makeButton("›",Math.min(pages,currentPage+1),currentPage===pages);
+}
+function playItem(item){
+  const shell=$("playerShell");
+  shell.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(item.id)}?autoplay=1&rel=0" title="${escapeHTML(item.title)} by Popcaan" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><div class="player-meta"><h3>${escapeHTML(item.title)}</h3><p>${dateLabel(item.publishedAt)} · ${escapeHTML(item.source||"Popcaan music upload")}</p></div>`;
+  $("nowArt").src=item.thumbnail||`https://i.ytimg.com/vi/${item.id}/hqdefault.jpg`;
+  $("nowArt").alt=`${item.title} thumbnail`;
+  $("nowTitle").textContent=item.title;
+  $("nowMeta").textContent=`Popcaan · ${item.kind.toUpperCase()} · ${yearOf(item.publishedAt)||"DATE N/A"}`;
+  $("openYoutube").href=`https://www.youtube.com/watch?v=${encodeURIComponent(item.id)}`;
+  if(window.innerWidth<800)$("latestPlayerSection").scrollIntoView({behavior:"smooth"});
+}
+function setFilter(value){currentFilter=value;document.querySelectorAll(".filter").forEach(btn=>btn.classList.toggle("active",btn.dataset.filter===value));currentPage=1;render();}
+
+async function fetchJSON(url){
+  const response=await fetch(url);
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok || data.error) throw new Error(data.error?.message || `YouTube API request failed (${response.status}).`);
+  return data;
+}
+async function loadOfficialCatalogue(){
+  const key=$("apiKeyInput").value.trim();
+  if(!key){$("apiStatus").textContent="Please paste your restricted YouTube Data API v3 key first.";return;}
+  const button=$("connectApi"); button.disabled=true;
+  const original=button.innerHTML; button.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> LOADING...';
+  $("apiStatus").textContent="Connecting to Popcaan's official uploads playlist...";
+  try{
+    let pageToken="",scanned=0,matched=[],seen=new Set();
+    while(scanned<MAX_UPLOADS_TO_SCAN && matched.length<MAX_MATCHING_ITEMS){
+      const params=new URLSearchParams({part:"snippet,contentDetails",playlistId:UPLOADS_PLAYLIST_ID,maxResults:"50",key});
+      if(pageToken)params.set("pageToken",pageToken);
+      const playlist=await fetchJSON(`https://www.googleapis.com/youtube/v3/playlistItems?${params.toString()}`);
+      const entries=playlist.items||[];
+      if(!entries.length)break;
+      scanned+=entries.length;
+      const ids=entries.map(entry=>entry.contentDetails?.videoId||entry.snippet?.resourceId?.videoId).filter(Boolean);
+      for(let i=0;i<ids.length;i+=50){
+        const batch=ids.slice(i,i+50);
+        if(!batch.length)continue;
+        const videoParams=new URLSearchParams({part:"snippet,contentDetails",id:batch.join(","),key});
+        const details=await fetchJSON(`https://www.googleapis.com/youtube/v3/videos?${videoParams.toString()}`);
+        for(const video of (details.items||[])){
+          if(seen.has(video.id))continue;
+          seen.add(video.id);
+          const title=video.snippet?.title||"Untitled upload";
+          const kind=classifyUpload(title);
+          const isMusic=video.snippet?.categoryId==="10" || kind!=="other";
+          if(!isMusic || kind==="exclude")continue;
+          const thumbs=video.snippet?.thumbnails||{};
+          const thumbnail=thumbs.maxres?.url||thumbs.standard?.url||thumbs.high?.url||thumbs.medium?.url||`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`;
+          matched.push({id:video.id,title,publishedAt:video.snippet?.publishedAt||"",kind:kind==="other"?"audio":kind,source:"Popcaan official channel",thumbnail});
+        }
+      }
+      $("apiStatus").textContent=`Scanned ${scanned.toLocaleString()} public uploads · found ${matched.length.toLocaleString()} music-related items...`;
+      pageToken=playlist.nextPageToken||"";
+      if(!pageToken)break;
+    }
+    matched.sort((a,b)=>new Date(b.publishedAt)-new Date(a.publishedAt));
+    const merged=new Map();
+    [...matched,...starterItems.map(item=>({...item,thumbnail:`https://i.ytimg.com/vi/${item.id}/hqdefault.jpg`}))].forEach(item=>{if(!merged.has(item.id))merged.set(item.id,item);});
+    allItems=[...merged.values()].sort((a,b)=>new Date(b.publishedAt)-new Date(a.publishedAt)).slice(0,MAX_MATCHING_ITEMS);
+    apiItemsLoaded=true; currentPage=1; render();
+    $("apiStatus").textContent=`Finished. ${matched.length.toLocaleString()} music-related official channel uploads were found in ${scanned.toLocaleString()} scanned uploads. ${allItems.length.toLocaleString()} unique items are now displayed. This is the actual available result, not a guaranteed fixed count.`;
+    $("apiStatus").style.color="var(--lime)";
+  }catch(error){
+    console.error(error);
+    $("apiStatus").textContent=`Could not load the catalogue: ${error.message} Check the API key, API restrictions, quota and Live Server connection.`;
+    $("apiStatus").style.color="#ff8b8b";
+  }finally{button.disabled=false;button.innerHTML=original;}
+}
+
+$("menuToggle").addEventListener("click",()=>{const open=$("navLinks").classList.toggle("show");$("menuToggle").setAttribute("aria-expanded",String(open));$("menuToggle").innerHTML=open?'<i class="fa-solid fa-xmark"></i>':'<i class="fa-solid fa-bars"></i>';});
+document.querySelectorAll(".nav-links a").forEach(link=>link.addEventListener("click",()=>{$("navLinks").classList.remove("show");$("menuToggle").setAttribute("aria-expanded","false");$("menuToggle").innerHTML='<i class="fa-solid fa-bars"></i>'; }));
+document.querySelectorAll(".filter").forEach(btn=>btn.addEventListener("click",()=>setFilter(btn.dataset.filter)));
+$("latestSearch").addEventListener("input",()=>{currentPage=1;render();});
+$("searchButton").addEventListener("click",()=>{currentPage=1;render();});
+$("yearFilter").addEventListener("change",()=>{currentPage=1;render();});
+$("sortFilter").addEventListener("change",()=>{currentPage=1;render();});
+$("resetFilters").addEventListener("click",()=>{$("latestSearch").value="";$("yearFilter").value="all";$("sortFilter").value="newest";setFilter("all");});
+$("connectApi").addEventListener("click",loadOfficialCatalogue);
+render();
+</script>
+</body>
+</html>

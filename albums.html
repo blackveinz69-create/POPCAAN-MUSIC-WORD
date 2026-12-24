@@ -1,0 +1,2380 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Popcaan Albums | POPCAAN MUSIC WORLD</title>
+
+<meta name="description" content="Explore Popcaan's album collection, tracklists and official music discovery links.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+
+/* =========================================
+   01. GLOBAL DESIGN SYSTEM
+========================================= */
+
+:root {
+  --bg: #080b10;
+  --surface: #101620;
+  --surface2: #151e2a;
+  --border: rgba(255,255,255,.09);
+  --lime: #b7f34a;
+  --blue: #3977ff;
+  --cyan: #54e2db;
+  --white: #f5f7fb;
+  --muted: #929cab;
+
+  --heading: 'Space Grotesk', sans-serif;
+  --body: 'Inter', sans-serif;
+  --code: 'JetBrains Mono', monospace;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: var(--body);
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  width: min(1300px,90%);
+  margin: auto;
+}
+
+.section {
+  padding: 80px 0;
+}
+
+.tag {
+  color: var(--lime);
+  font-family: var(--code);
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-bottom: 14px;
+  display: block;
+}
+
+.heading {
+  font-family: var(--heading);
+  font-size: clamp(30px,5vw,48px);
+  line-height: 1.15;
+  margin-bottom: 15px;
+}
+
+.heading span {
+  color: var(--lime);
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 20px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 800;
+  border: 1px solid transparent;
+  transition: .3s;
+}
+
+.btn-primary {
+  background: var(--lime);
+  color: #080b10;
+}
+
+.btn-primary:hover {
+  background: white;
+  transform: translateY(-3px);
+}
+
+.btn-outline {
+  background: rgba(255,255,255,.04);
+  color: white;
+  border-color: var(--border);
+}
+
+.btn-outline:hover {
+  border-color: var(--lime);
+  color: var(--lime);
+}
+
+/* =========================================
+   02. HEADER AND NAVIGATION
+========================================= */
+
+header {
+  height: 82px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(8,11,16,.94);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+  width: min(1400px,92%);
+  height: 100%;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  font-family: var(--heading);
+  font-weight: 800;
+  font-size: 21px;
+  letter-spacing: -1px;
+}
+
+.brand span {
+  color: var(--lime);
+}
+
+.brand small {
+  display: block;
+  font-family: var(--code);
+  color: var(--muted);
+  font-size: 8px;
+  letter-spacing: 3px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 23px;
+}
+
+.nav-links a {
+  font-size: 11px;
+  color: #b5bdc9;
+  font-weight: 600;
+  transition: .3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--lime);
+}
+
+.nav-links .nav-cta {
+  background: var(--lime);
+  color: #080b10;
+  padding: 11px 15px;
+  border-radius: 4px;
+}
+
+.menu-toggle {
+  display: none;
+  color: white;
+  background: none;
+  border: none;
+  font-size: 23px;
+}
+
+/* =========================================
+   03. ALBUM HERO
+========================================= */
+
+.album-hero {
+  min-height: 450px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg,#080b10 10%,rgba(8,11,16,.85) 48%,rgba(8,11,16,.45)),
+    linear-gradient(0deg,#080b10,transparent 70%),
+    url("https://f4.bcbits.com/img/a3312650702_10.jpg")
+    center 35%/cover no-repeat;
+}
+
+.album-hero::after {
+  content: "";
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  background: var(--blue);
+  filter: blur(180px);
+  opacity: .18;
+  right: -150px;
+}
+
+.hero-content {
+  width: min(1250px,88%);
+  margin: auto;
+  position: relative;
+  z-index: 2;
+  animation: enter .9s ease;
+}
+
+.breadcrumb {
+  font-family: var(--code);
+  font-size: 10px;
+  color: var(--muted);
+  margin-bottom: 25px;
+}
+
+.breadcrumb a {
+  color: var(--lime);
+}
+
+.hero-label {
+  display: inline-flex;
+  gap: 9px;
+  align-items: center;
+  padding: 9px 13px;
+  border: 1px solid rgba(183,243,74,.25);
+  background: rgba(183,243,74,.07);
+  border-radius: 30px;
+  font-family: var(--code);
+  font-size: 10px;
+  color: var(--lime);
+}
+
+.album-hero h1 {
+  font-family: var(--heading);
+  font-size: clamp(55px,9vw,105px);
+  line-height: .98;
+  letter-spacing: -5px;
+  margin: 25px 0;
+}
+
+.album-hero h1 span {
+  color: var(--lime);
+}
+
+.hero-description {
+  color: #bdc5d0;
+  max-width: 570px;
+  font-size: 14px;
+  line-height: 1.9;
+  margin-bottom: 27px;
+}
+
+/* =========================================
+   04. COLLECTION INFORMATION
+========================================= */
+
+.collection-stats {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 14px;
+  margin-top: -15px;
+  position: relative;
+  z-index: 5;
+}
+
+.stat-box {
+  padding: 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.stat-box i {
+  color: var(--lime);
+  margin-bottom: 12px;
+}
+
+.stat-box h3 {
+  font-family: var(--heading);
+  font-size: 29px;
+}
+
+.stat-box p {
+  color: var(--muted);
+  font-family: var(--code);
+  font-size: 9px;
+  margin-top: 5px;
+}
+
+/* =========================================
+   05. ALBUM SEARCH AND FILTER
+========================================= */
+
+.catalog-section {
+  padding-top: 95px;
+}
+
+.catalog-tools {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin: 30px 0;
+}
+
+.search-box {
+  display: flex;
+  min-width: 250px;
+  flex: 1;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.search-box input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: none;
+  color: white;
+  padding: 14px;
+  outline: none;
+  font-size: 12px;
+}
+
+.search-box button {
+  border: none;
+  padding: 0 18px;
+  background: var(--lime);
+  color: #080b10;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 25px;
+  color: #b5bdc9;
+  font-size: 10px;
+  padding: 11px 15px;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  background: var(--lime);
+  color: #080b10;
+  border-color: var(--lime);
+}
+
+/* =========================================
+   06. 3D ALBUM CARDS
+========================================= */
+
+.album-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 22px;
+  perspective: 1300px;
+}
+
+.album-card {
+  position: relative;
+  min-height: 390px;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  transform-style: preserve-3d;
+  transition: transform .2s ease, border-color .3s, box-shadow .3s;
+  box-shadow: 0 15px 30px rgba(0,0,0,.25);
+}
+
+.album-card:hover {
+  border-color: var(--lime);
+  box-shadow: 0 25px 50px rgba(0,0,0,.5);
+}
+
+.album-cover {
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-size: cover;
+  transition: transform .6s;
+}
+
+.album-card:hover .album-cover {
+  transform: scale(1.09);
+}
+
+.album-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0,0,0,.05),
+    rgba(0,0,0,.3) 35%,
+    rgba(0,0,0,.96)
+  );
+}
+
+/* Album artwork */
+
+.art-where {
+  background-image: url("https://f4.bcbits.com/img/a3312650702_10.jpg");
+}
+
+.art-forever {
+  background-image: url("https://www.reggaeville.com/fileadmin/_processed_/7/4/csm_Popcaan_Forever_bb6f438f28.jpg");
+}
+
+.art-fixtape {
+  background-image: url("https://media.pitchfork.com/photos/5f3195c9eb982d18c453dd84/master/pass/fixtape_popcaan.jpg");
+}
+
+.art-great {
+  background-image: url("https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/ab/48/1a/ab481a44-525e-4112-7672-7a6190cf9741/27817.jpg/1200x1200bb.jpg");
+}
+
+.art-nothing {
+  background-image: url("https://www.riddimstream.com/storage/2025/11/Nothing-Without-God.jpg");
+}
+
+.album-number {
+  position: absolute;
+  top: 17px;
+  left: 17px;
+  z-index: 3;
+  font-family: var(--code);
+  font-size: 10px;
+  color: white;
+  padding: 8px 11px;
+  border-radius: 4px;
+  background: rgba(0,0,0,.55);
+  backdrop-filter: blur(10px);
+}
+
+.project-badge {
+  position: absolute;
+  top: 17px;
+  right: 17px;
+  z-index: 3;
+  padding: 7px 9px;
+  background: var(--lime);
+  color: #080b10;
+  border-radius: 3px;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.album-info {
+  position: absolute;
+  z-index: 3;
+  bottom: 20px;
+  left: 20px;
+  right: 20px;
+  transform: translateZ(35px);
+}
+
+.album-year {
+  font-family: var(--code);
+  color: var(--lime);
+  font-size: 10px;
+  margin-bottom: 9px;
+}
+
+.album-info h3 {
+  font-family: var(--heading);
+  font-size: 22px;
+  margin-bottom: 7px;
+}
+
+.album-meta {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  color: #c2cad4;
+  font-size: 10px;
+}
+
+.album-info button {
+  width: 100%;
+  margin-top: 18px;
+  padding: 13px;
+  border: 1px solid rgba(183,243,74,.35);
+  border-radius: 4px;
+  background: rgba(183,243,74,.08);
+  color: var(--lime);
+  font-size: 10px;
+  font-weight: 800;
+  transition: .3s;
+}
+
+.album-info button:hover {
+  background: var(--lime);
+  color: #080b10;
+}
+
+.no-results {
+  grid-column: 1/-1;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 35px;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* =========================================
+   07. ALBUM DETAIL SECTION
+========================================= */
+
+.detail-section {
+  background: #0c1119;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  scroll-margin-top: 100px;
+}
+
+.detail-layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 38px;
+  align-items: start;
+}
+
+.detail-cover {
+  position: sticky;
+  top: 105px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+.detail-cover img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.detail-cover-info {
+  padding: 20px;
+}
+
+.detail-cover-info h3 {
+  font-family: var(--heading);
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+.detail-cover-info p {
+  font-size: 11px;
+  color: var(--muted);
+  margin: 7px 0;
+}
+
+.detail-cover-info .btn {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.detail-content {
+  min-width: 0;
+}
+
+.detail-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.detail-top h2 {
+  font-family: var(--heading);
+  font-size: clamp(27px,4vw,40px);
+}
+
+.track-count {
+  color: var(--lime);
+  background: rgba(183,243,74,.09);
+  border: 1px solid rgba(183,243,74,.2);
+  padding: 10px 13px;
+  border-radius: 5px;
+  font-family: var(--code);
+  font-size: 10px;
+}
+
+.track-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.track-row {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 13px 15px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 6px;
+  transition: .3s;
+}
+
+.track-row:hover {
+  border-color: var(--lime);
+  transform: translateX(4px);
+}
+
+.track-number {
+  width: 28px;
+  color: #667385;
+  font-family: var(--code);
+  font-size: 11px;
+}
+
+.track-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.track-main h4 {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.track-main p {
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 5px;
+}
+
+.track-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.track-action {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  color: var(--lime);
+  background: rgba(183,243,74,.08);
+  border: 1px solid rgba(183,243,74,.2);
+  border-radius: 50%;
+  transition: .3s;
+}
+
+.track-action:hover {
+  background: var(--lime);
+  color: #080b10;
+}
+
+/* =========================================
+   08. MORE MUSIC DISCOVERY
+========================================= */
+
+.discovery-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  padding: 35px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background:
+    radial-gradient(circle at 95% 20%,rgba(57,119,255,.18),transparent 40%),
+    var(--surface);
+}
+
+.discovery-box h2 {
+  font-family: var(--heading);
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.discovery-box p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+  max-width: 550px;
+}
+
+/* =========================================
+   09. FOOTER
+========================================= */
+
+footer {
+  padding: 60px 0 25px;
+  background: #06090d;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 40px;
+  padding-bottom: 40px;
+}
+
+.footer-description {
+  max-width: 390px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.9;
+  margin-top: 15px;
+}
+
+.footer-column h4 {
+  font-family: var(--code);
+  color: var(--lime);
+  font-size: 11px;
+  margin-bottom: 18px;
+}
+
+.footer-column a {
+  display: block;
+  color: #9da7b6;
+  margin: 12px 0;
+  font-size: 11px;
+}
+
+.footer-column a:hover {
+  color: var(--lime);
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+}
+
+.footer-bottom p {
+  font-family: var(--code);
+  color: #697485;
+  font-size: 9px;
+}
+
+/* =========================================
+   10. ANIMATIONS
+========================================= */
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%,100% {opacity:1;}
+  50% {opacity:.4;}
+}
+
+.pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--lime);
+  animation: pulse 1.8s infinite;
+}
+
+/* =========================================
+   11. RESPONSIVE DESIGN
+========================================= */
+
+@media(max-width:1000px) {
+
+  .album-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+  .detail-layout {
+    grid-template-columns: 250px 1fr;
+  }
+
+}
+
+@media(max-width:800px) {
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 81px;
+    left: 0;
+    width: 100%;
+    background: #0b1018;
+    border-bottom: 1px solid var(--border);
+    padding: 25px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .collection-stats {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .detail-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-cover {
+    position: static;
+    max-width: 370px;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .footer-grid > div:first-child {
+    grid-column: 1/-1;
+  }
+
+  .discovery-box {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+}
+
+@media(max-width:520px) {
+
+  .section {
+    padding: 65px 0;
+  }
+
+  .album-hero {
+    min-height: 430px;
+    background-position: 60% center;
+  }
+
+  .album-hero h1 {
+    letter-spacing: -2px;
+  }
+
+  .album-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .album-card {
+    min-height: 390px;
+  }
+
+  .track-row {
+    gap: 9px;
+    padding: 11px;
+  }
+
+  .track-actions {
+    gap: 5px;
+  }
+
+  .track-action {
+    width: 32px;
+    height: 32px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-grid > div:first-child {
+    grid-column: auto;
+  }
+
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =====================================
+     HEADER
+===================================== -->
+
+<header>
+
+  <div class="navbar">
+
+    <a href="index.html" class="brand">
+      POPCAAN<span>.</span>
+      <small>MUSIC WORLD</small>
+    </a>
+
+    <button class="menu-toggle"
+      id="menuToggle"
+      aria-label="Open navigation"
+      aria-expanded="false">
+
+      <i class="fa-solid fa-bars"></i>
+
+    </button>
+
+    <nav class="nav-links" id="navLinks">
+
+      <a href="index.html">HOME</a>
+
+      <a href="album.html" class="active">ALBUMS</a>
+
+      <a href="singles.html">SINGLES</a>
+
+      <a href="featured.html">FEATURED</a>
+
+      <a href="videos.html">VIDEOS</a>
+
+      <a href="audio.html">AUDIO</a>
+
+      <a href="latest.html">LATEST</a>
+
+      <a class="nav-cta"
+         href="https://www.youtube.com/@PopcaanMusic"
+         target="_blank"
+         rel="noopener noreferrer">
+
+        OFFICIAL YOUTUBE
+
+      </a>
+
+    </nav>
+
+  </div>
+
+</header>
+
+
+<main>
+
+<!-- =====================================
+     ALBUM HERO
+===================================== -->
+
+<section class="album-hero">
+
+  <div class="hero-content">
+
+    <div class="breadcrumb">
+
+      <a href="index.html">HOME</a>
+
+      <span> / </span>
+
+      <span>ALBUM COLLECTION</span>
+
+    </div>
+
+    <div class="hero-label">
+
+      <span class="pulse-dot"></span>
+
+      POPCAAN MUSIC ARCHIVE
+
+    </div>
+
+    <h1>
+      THE ALBUM<br>
+      <span>COLLECTION.</span>
+    </h1>
+
+    <p class="hero-description">
+
+      Explore Popcaan's music projects, discover
+      complete tracklists and find official listening
+      destinations through YouTube and authorized
+      music platforms.
+
+    </p>
+
+    <div style="display:flex;gap:12px;flex-wrap:wrap;">
+
+      <a href="#catalog" class="btn btn-primary">
+
+        <i class="fa-solid fa-compact-disc"></i>
+
+        EXPLORE COLLECTION
+
+      </a>
+
+      <a href="index.html" class="btn btn-outline">
+
+        <i class="fa-solid fa-house"></i>
+
+        BACK HOME
+
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================
+     COLLECTION STATISTICS
+===================================== -->
+
+<section class="container">
+
+  <div class="collection-stats">
+
+    <div class="stat-box">
+
+      <i class="fa-solid fa-compact-disc"></i>
+
+      <h3 id="projectCount">05</h3>
+
+      <p>FEATURED PROJECTS</p>
+
+    </div>
+
+    <div class="stat-box">
+
+      <i class="fa-solid fa-music"></i>
+
+      <h3 id="trackCount">00</h3>
+
+      <p>TRACKS IN THIS PAGE</p>
+
+    </div>
+
+    <div class="stat-box">
+
+      <i class="fa-solid fa-calendar"></i>
+
+      <h3>2014–2025</h3>
+
+      <p>RELEASE PERIOD</p>
+
+    </div>
+
+    <div class="stat-box">
+
+      <i class="fa-solid fa-headphones"></i>
+
+      <h3>FREE</h3>
+
+      <p>MUSIC DISCOVERY</p>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================
+     ALBUM CATALOGUE
+===================================== -->
+
+<section class="section catalog-section" id="catalog">
+
+  <div class="container">
+
+    <span class="tag">// 01. PROJECT LIBRARY</span>
+
+    <h2 class="heading">
+
+      EXPLORE THE <span>PROJECTS.</span>
+
+    </h2>
+
+    <p class="muted">
+
+      Browse the featured Popcaan releases.
+      Select a project to display its tracklist,
+      release information and official listening options.
+
+    </p>
+
+
+    <!-- SEARCH -->
+
+    <div class="catalog-tools">
+
+      <div class="search-box">
+
+        <input
+
+          type="search"
+
+          id="albumSearch"
+
+          placeholder="Search album, song or release year..."
+
+          aria-label="Search album catalogue"
+
+        >
+
+        <button id="searchButton"
+          aria-label="Search albums">
+
+          <i class="fa-solid fa-magnifying-glass"></i>
+
+        </button>
+
+      </div>
+
+
+      <!-- FILTERS -->
+
+      <div class="filters">
+
+        <button class="filter-btn active"
+          data-filter="all">
+
+          ALL PROJECTS
+
+        </button>
+
+        <button class="filter-btn"
+          data-filter="studio album">
+
+          STUDIO ALBUMS
+
+        </button>
+
+        <button class="filter-btn"
+          data-filter="mixtape">
+
+          MIXTAPES
+
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- ALBUM CARDS GENERATED BY JAVASCRIPT -->
+
+    <div class="album-grid" id="albumGrid">
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================
+     SELECTED ALBUM DETAILS
+===================================== -->
+
+<section class="section detail-section" id="albumDetails">
+
+  <div class="container">
+
+    <span class="tag">// 02. ALBUM DETAILS AND TRACKLIST</span>
+
+    <div class="detail-layout">
+
+      <!-- LEFT: ALBUM COVER -->
+
+      <aside class="detail-cover">
+
+        <img id="detailImage"
+          src=""
+          alt="Selected album cover">
+
+        <div class="detail-cover-info">
+
+          <span class="tag">SELECTED PROJECT</span>
+
+          <h3 id="detailTitle">Select an album</h3>
+
+          <p id="detailYear"></p>
+
+          <p id="detailType"></p>
+
+          <p id="detailTracks"></p>
+
+          <a id="officialListen"
+            class="btn btn-primary"
+            href="https://www.youtube.com/@PopcaanMusic"
+            target="_blank"
+            rel="noopener noreferrer">
+
+            <i class="fa-brands fa-youtube"></i>
+
+            EXPLORE ON YOUTUBE
+
+          </a>
+
+        </div>
+
+      </aside>
+
+
+      <!-- RIGHT: TRACKLIST -->
+
+      <div class="detail-content">
+
+        <div class="detail-top">
+
+          <div>
+
+            <h2 id="trackHeading">ALBUM TRACKLIST</h2>
+
+            <p class="muted" id="trackDescription">
+
+              Select an album above to view its songs.
+
+            </p>
+
+          </div>
+
+          <span class="track-count" id="trackCounter">
+
+            00 TRACKS
+
+          </span>
+
+        </div>
+
+
+        <div class="track-list" id="trackList">
+
+          <div class="no-results">
+
+            Select a project to display its tracklist.
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================
+     MORE MUSIC
+===================================== -->
+
+<section class="section">
+
+  <div class="container">
+
+    <div class="discovery-box">
+
+      <div>
+
+        <span class="tag">// 03. KEEP DISCOVERING</span>
+
+        <h2>THE MUSIC DOESN'T STOP.</h2>
+
+        <p>
+
+          Continue exploring Popcaan's solo singles,
+          collaborations, official music videos and
+          latest releases.
+
+        </p>
+
+      </div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+
+        <a href="singles.html" class="btn btn-primary">
+
+          SOLO SINGLES
+
+          <i class="fa-solid fa-arrow-right"></i>
+
+        </a>
+
+        <a href="videos.html" class="btn btn-outline">
+
+          MUSIC VIDEOS
+
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================
+     OFFICIAL ARTIST LINK
+===================================== -->
+
+<section class="section" style="padding-top:0;">
+
+  <div class="container">
+
+    <div class="discovery-box">
+
+      <div>
+
+        <span class="tag">// OFFICIAL ARTIST DESTINATION</span>
+
+        <h2>FOLLOW THE <span style="color:var(--lime)">UNRULY.</span></h2>
+
+        <p>
+
+          Visit Popcaan's official YouTube channel to
+          discover releases, audio uploads and music videos.
+
+        </p>
+
+      </div>
+
+      <a href="https://www.youtube.com/@PopcaanMusic"
+        class="btn btn-primary"
+        target="_blank"
+        rel="noopener noreferrer">
+
+        <i class="fa-brands fa-youtube"></i>
+
+        VISIT OFFICIAL CHANNEL
+
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+</main>
+
+
+<!-- =====================================
+     FOOTER
+===================================== -->
+
+<footer>
+
+  <div class="container">
+
+    <div class="footer-grid">
+
+      <div>
+
+        <a href="index.html" class="brand">
+          POPCAAN<span>.</span>
+          <small>MUSIC WORLD</small>
+        </a>
+
+        <p class="footer-description">
+
+          An independent music discovery platform
+          celebrating Popcaan and Jamaican Dancehall.
+
+          Discover music, explore album collections
+          and find official listening destinations.
+
+        </p>
+
+      </div>
+
+
+      <div class="footer-column">
+
+        <h4>DISCOVER MUSIC</h4>
+
+        <a href="index.html">Home</a>
+
+        <a href="album.html">Albums</a>
+
+        <a href="singles.html">Solo Singles</a>
+
+        <a href="featured.html">Featured Songs</a>
+
+        <a href="videos.html">Music Videos</a>
+
+      </div>
+
+
+      <div class="footer-column">
+
+        <h4>OFFICIAL LINKS</h4>
+
+        <a href="https://officialpopcaan.com/"
+          target="_blank"
+          rel="noopener noreferrer">
+
+          Official Website
+
+        </a>
+
+        <a href="https://www.youtube.com/@PopcaanMusic"
+          target="_blank"
+          rel="noopener noreferrer">
+
+          YouTube
+
+        </a>
+
+        <a href="https://instagram.com/popcaanmusic"
+          target="_blank"
+          rel="noopener noreferrer">
+
+          Instagram
+
+        </a>
+
+        <a href="contact.html">Contact</a>
+
+      </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+      <p>© 2026 POPCAAN MUSIC WORLD</p>
+
+      <p>INDEPENDENT FAN PROJECT · NOT AFFILIATED WITH POPCAAN</p>
+
+    </div>
+
+  </div>
+
+</footer>
+
+
+<!-- =====================================
+     JAVASCRIPT
+===================================== -->
+
+<script>
+
+/*
+====================================================
+01. POPCAAN ALBUM DATA
+====================================================
+
+This is the local starter catalogue.
+
+When we create catalog.js, we can move this data
+into window.POPCAAN_CATALOG and let every page
+use the same shared source.
+
+Track links open YouTube search results. They do
+not claim that every individual result is an
+official upload.
+*/
+
+const fallbackAlbums = [
+
+  {
+    id: "where-we-come-from",
+
+    title: "Where We Come From",
+
+    year: 2014,
+
+    type: "studio album",
+
+    trackCount: 13,
+
+    cover: "https://f4.bcbits.com/img/a3312650702_10.jpg",
+
+    cssClass: "art-where",
+
+    label: "DEBUT ALBUM",
+
+    duration: "45 minutes",
+
+    listeningUrl: "https://mixpak.bandcamp.com/album/where-we-come-from",
+
+    sourceUrl: "https://music.apple.com/us/album/where-we-come-from/1509794428",
+
+    tracks: [
+      "Hold On",
+      "Everything Nice",
+      "Number One Freak",
+      "Love Yuh Bad",
+      "The System",
+      "Hustle (feat. Pusha T)",
+      "Waiting So Long",
+      "Cool It",
+      "Ghetto (Tired Of Crying)",
+      "Evil",
+      "Addicted",
+      "Give Thanks",
+      "Where We Come From"
+    ]
+
+  },
+
+  {
+    id: "forever",
+
+    title: "Forever",
+
+    year: 2018,
+
+    type: "studio album",
+
+    trackCount: 17,
+
+    cover: "https://www.reggaeville.com/fileadmin/_processed_/7/4/csm_Popcaan_Forever_bb6f438f28.jpg",
+
+    cssClass: "art-forever",
+
+    label: "STUDIO ALBUM",
+
+    duration: "57 minutes",
+
+    listeningUrl: "https://ovosound.lnk.to/Forever",
+
+    sourceUrl: "https://music.apple.com/us/album/forever/1509840825",
+
+    tracks: [
+      "Silence",
+      "Call Me",
+      "Wine For Me",
+      "Superstar",
+      "Happy Now",
+      "Naked",
+      "High Drive (Louis Out)",
+      "Foreign Love",
+      "Body So Good",
+      "Lef My Gun",
+      "Mi Love Yuh",
+      "Deserve It All",
+      "Dun Rich (feat. Davido)",
+      "Strong Woman",
+      "Through The Storm",
+      "Firm and Strong",
+      "A Wha Suh"
+    ]
+
+  },
+
+  {
+    id: "fixtape",
+
+    title: "FIXTAPE",
+
+    year: 2020,
+
+    type: "mixtape",
+
+    trackCount: 19,
+
+    cover: "https://media.pitchfork.com/photos/5f3195c9eb982d18c453dd84/master/pass/fixtape_popcaan.jpg",
+
+    cssClass: "art-fixtape",
+
+    label: "MIXTAPE",
+
+    duration: "Project release",
+
+    listeningUrl: "https://www.youtube.com/@PopcaanMusic",
+
+    sourceUrl: "https://www.reggaeville.com/artist-details/popcaan/releases/release/popcaan-fixtape/",
+
+    tracks: [
+      "Chill",
+      "Buzz",
+      "Fresh Polo (feat. Stylo G & Dane Ray)",
+      "Twist & Turn (feat. Drake & PARTYNEXTDOOR)",
+      "Mamakita",
+      "Goodaz Gal",
+      "Canary",
+      "Rapid",
+      "Unda Dirt (feat. Masicka & Tommy Lee)",
+      "Any One A Dem (feat. Frahcess One)",
+      "All I Need (feat. Drake)",
+      "Suh Me Luv It (feat. Jada Kingdom)",
+      "Bruck Di Buddy",
+      "Murda (feat. Preme & French Montana)",
+      "Jealousy Die Slow",
+      "Friends Like These",
+      "Retribution",
+      "Bank & God",
+      "My Way"
+    ]
+
+  },
+
+  {
+    id: "great-is-he",
+
+    title: "Great Is He",
+
+    year: 2023,
+
+    type: "studio album",
+
+    trackCount: 17,
+
+    cover: "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/ab/48/1a/ab481a44-525e-4112-7672-7a6190cf9741/27817.jpg/1200x1200bb.jpg",
+
+    cssClass: "art-great",
+
+    label: "STUDIO ALBUM",
+
+    duration: "57 minutes",
+
+    listeningUrl: "https://music.apple.com/us/album/great-is-he/1666355708",
+
+    sourceUrl: "https://www.reggaeville.com/artist-details/popcaan/releases/release/popcaan-great-is-he/",
+
+    tracks: [
+      "Defeat The Struggle",
+      "Freshness",
+      "Skeleton Cartier",
+      "Next To Me (feat. Toni-Ann Singh)",
+      "Teach Me",
+      "Aboboyaa (feat. Burna Boy)",
+      "11th Commandment",
+      "We Caa Done (feat. Drake)",
+      "Cry Fi Ya Body",
+      "Set It",
+      "New Benz",
+      "St. Thomas (feat. Chronic Law)",
+      "Wish No Bad",
+      "Appreciation",
+      "Past Life",
+      "Memories",
+      "Great Is He"
+    ]
+
+  },
+
+  {
+    id: "nothing-without-god",
+
+    title: "Nothing Without God",
+
+    year: 2025,
+
+    type: "studio album",
+
+    trackCount: 14,
+
+    cover: "https://www.riddimstream.com/storage/2025/11/Nothing-Without-God.jpg",
+
+    cssClass: "art-nothing",
+
+    label: "NEWER STUDIO ALBUM",
+
+    duration: "46 minutes",
+
+    listeningUrl: "https://music.apple.com/us/album/nothing-without-god/1846883127",
+
+    sourceUrl: "https://officialpopcaan.com/",
+
+    tracks: [
+      "Immortal Life",
+      "Nothing Without God",
+      "Family First (feat. Natebadz)",
+      "God Nah Leave",
+      "One Million Bees",
+      "Climb Up",
+      "Carrying It Home",
+      "Life Nice",
+      "Opportunity",
+      "Preserve Me",
+      "Greatness Inside Out",
+      "Soldier",
+      "Kick It Wid Myself (feat. Chronic Law)",
+      "We Alright"
+    ]
+
+  }
+
+];
+
+
+/* =====================================
+   02. SHARED CATALOGUE COMPATIBILITY
+===================================== */
+
+// Uses the shared album catalogue when catalog.js
+// is eventually installed. Otherwise, uses fallback data.
+
+const albums =
+  window.POPCAAN_CATALOG?.albums?.length
+    ? window.POPCAAN_CATALOG.albums
+    : fallbackAlbums;
+
+
+// Normalize album information for this page.
+
+const projects = albums.map(album => {
+
+  return {
+    ...album,
+    tracks: album.tracks || [],
+    trackCount: album.tracks?.length || album.trackCount || 0
+  };
+
+});
+
+
+/* =====================================
+   03. PAGE ELEMENTS
+===================================== */
+
+const albumGrid =
+  document.getElementById("albumGrid");
+
+const albumSearch =
+  document.getElementById("albumSearch");
+
+const trackList =
+  document.getElementById("trackList");
+
+const filterButtons =
+  document.querySelectorAll(".filter-btn");
+
+let currentFilter = "all";
+
+
+/* =====================================
+   04. MOBILE NAVIGATION
+===================================== */
+
+const menuToggle =
+  document.getElementById("menuToggle");
+
+const navLinks =
+  document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", () => {
+
+  const open = navLinks.classList.toggle("open");
+
+  menuToggle.setAttribute("aria-expanded", open);
+
+  menuToggle.innerHTML = open
+    ? '<i class="fa-solid fa-xmark"></i>'
+    : '<i class="fa-solid fa-bars"></i>';
+
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+
+  link.addEventListener("click", () => {
+
+    navLinks.classList.remove("open");
+
+    menuToggle.setAttribute("aria-expanded", "false");
+
+    menuToggle.innerHTML =
+      '<i class="fa-solid fa-bars"></i>';
+
+  });
+
+});
+
+
+/* =====================================
+   05. DISPLAY ALBUM CARDS
+===================================== */
+
+function renderAlbums() {
+
+  const query =
+    albumSearch.value.trim().toLowerCase();
+
+  const filtered = projects.filter(album => {
+
+    const searchableText = [
+      album.title,
+      album.year,
+      album.type,
+      ...album.tracks
+    ].join(" ").toLowerCase();
+
+    const matchesSearch =
+      searchableText.includes(query);
+
+    const matchesFilter =
+      currentFilter === "all" ||
+      album.type.toLowerCase() === currentFilter;
+
+    return matchesSearch && matchesFilter;
+
+  });
+
+  albumGrid.innerHTML = "";
+
+  if (!filtered.length) {
+
+    const message = document.createElement("div");
+
+    message.className = "no-results";
+
+    message.textContent =
+      "No matching albums or tracks were found.";
+
+    albumGrid.appendChild(message);
+
+    return;
+
+  }
+
+  filtered.forEach((album,index) => {
+
+    const card = document.createElement("article");
+
+    card.className = "album-card";
+
+    card.dataset.albumId = album.id;
+
+    const cover = document.createElement("div");
+
+    cover.className = "album-cover";
+
+    cover.style.backgroundImage =
+      `url("${album.cover}")`;
+
+    const number = document.createElement("span");
+
+    number.className = "album-number";
+
+    number.textContent =
+      String(index + 1).padStart(2,"0") +
+      " / " +
+      String(projects.length).padStart(2,"0");
+
+    const badge = document.createElement("span");
+
+    badge.className = "project-badge";
+
+    badge.textContent = album.label ||
+      album.type.toUpperCase();
+
+    const info = document.createElement("div");
+
+    info.className = "album-info";
+
+    const year = document.createElement("div");
+
+    year.className = "album-year";
+
+    year.textContent = album.year;
+
+    const title = document.createElement("h3");
+
+    title.textContent = album.title;
+
+    const meta = document.createElement("div");
+
+    meta.className = "album-meta";
+
+    const type = document.createElement("span");
+
+    type.textContent = album.type.toUpperCase();
+
+    const songs = document.createElement("span");
+
+    songs.textContent =
+      album.trackCount + " TRACKS";
+
+    meta.append(type,songs);
+
+    const selectButton =
+      document.createElement("button");
+
+    selectButton.type = "button";
+
+    selectButton.innerHTML =
+      'VIEW TRACKLIST <i class="fa-solid fa-arrow-right"></i>';
+
+    selectButton.addEventListener("click", () => {
+
+      selectAlbum(album.id,true);
+
+    });
+
+    info.append(year,title,meta,selectButton);
+
+    card.append(cover,number,badge,info);
+
+    albumGrid.appendChild(card);
+
+  });
+
+  if (typeof initializeTilt === "function") {
+    initializeTilt();
+  }
+
+}
+
+
+/* =====================================
+   06. UNIQUE ALBUM URL CONNECTION
+===================================== */
+
+// Example:
+// album.html?album=forever
+// album.html?album=great-is-he
+
+function updateAlbumURL(albumId) {
+
+  const url = new URL(window.location.href);
+
+  url.searchParams.set("album",albumId);
+
+  window.history.pushState(
+    {albumId},
+    "",
+    url
+  );
+
+}
+
+
+/* =====================================
+   07. DISPLAY SELECTED ALBUM
+===================================== */
+
+function selectAlbum(albumId,updateURL = false) {
+
+  const album = projects.find(item =>
+    item.id === albumId
+  );
+
+  if (!album) {
+
+    showFirstAlbum();
+
+    return;
+
+  }
+
+  if (updateURL) {
+
+    updateAlbumURL(albumId);
+
+  }
+
+  document.getElementById("detailImage").src =
+    album.cover;
+
+  document.getElementById("detailImage").alt =
+    album.title + " album artwork";
+
+  document.getElementById("detailTitle").textContent =
+    album.title;
+
+  document.getElementById("detailYear").textContent =
+    "Release year: " + album.year;
+
+  document.getElementById("detailType").textContent =
+    "Project type: " + album.type;
+
+  document.getElementById("detailTracks").textContent =
+    "Track collection: " + album.trackCount + " tracks";
+
+  document.getElementById("trackHeading").textContent =
+    album.title.toUpperCase();
+
+  document.getElementById("trackDescription").textContent =
+    "Explore the songs from this Popcaan music project.";
+
+  document.getElementById("trackCounter").textContent =
+    String(album.tracks.length).padStart(2,"0") +
+    " TRACKS";
+
+  const listeningButton =
+    document.getElementById("officialListen");
+
+  listeningButton.href =
+    album.listeningUrl ||
+    "https://www.youtube.com/@PopcaanMusic";
+
+  renderTracks(album);
+
+  document.getElementById("albumDetails")
+    .scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+
+}
+
+
+/* =====================================
+   08. TRACKLIST RENDERER
+===================================== */
+
+function renderTracks(album) {
+
+  trackList.innerHTML = "";
+
+  if (!album.tracks.length) {
+
+    const empty = document.createElement("div");
+
+    empty.className = "no-results";
+
+    empty.textContent =
+      "Tracklist information is not available yet.";
+
+    trackList.appendChild(empty);
+
+    return;
+
+  }
+
+  album.tracks.forEach((track,index) => {
+
+    const row = document.createElement("article");
+
+    row.className = "track-row";
+
+    const number = document.createElement("span");
+
+    number.className = "track-number";
+
+    number.textContent =
+      String(index + 1).padStart(2,"0");
+
+    const main = document.createElement("div");
+
+    main.className = "track-main";
+
+    const title = document.createElement("h4");
+
+    title.textContent = track;
+
+    const artist = document.createElement("p");
+
+    artist.textContent = "Popcaan · " + album.title;
+
+    main.append(title,artist);
+
+    const actions = document.createElement("div");
+
+    actions.className = "track-actions";
+
+    const youtube = document.createElement("a");
+
+    youtube.className = "track-action";
+
+    youtube.href =
+      "https://www.youtube.com/results?search_query=" +
+      encodeURIComponent("Popcaan " + track + " official");
+
+    youtube.target = "_blank";
+
+    youtube.rel = "noopener noreferrer";
+
+    youtube.title = "Find this song on YouTube";
+
+    youtube.setAttribute(
+      "aria-label",
+      "Find " + track + " on YouTube"
+    );
+
+    youtube.innerHTML =
+      '<i class="fa-brands fa-youtube"></i>';
+
+    actions.append(youtube);
+
+    row.append(number,main,actions);
+
+    trackList.appendChild(row);
+
+  });
+
+}
+
+
+/* =====================================
+   09. DEFAULT ALBUM
+===================================== */
+
+function showFirstAlbum() {
+
+  const defaultAlbum =
+    projects.find(album =>
+      album.id === "where-we-come-from"
+    ) || projects[0];
+
+  if (defaultAlbum) {
+
+    selectAlbum(defaultAlbum.id,false);
+
+  }
+
+}
+
+
+/* =====================================
+   10. SEARCH
+===================================== */
+
+function searchAlbums() {
+
+  renderAlbums();
+
+}
+
+albumSearch.addEventListener(
+  "input",
+  searchAlbums
+);
+
+document.getElementById("searchButton")
+  .addEventListener("click",searchAlbums);
+
+albumSearch.addEventListener("keydown",event => {
+
+  if (event.key === "Enter") {
+
+    searchAlbums();
+
+  }
+
+});
+
+
+/* =====================================
+   11. ALBUM CATEGORY FILTERS
+===================================== */
+
+filterButtons.forEach(button => {
+
+  button.addEventListener("click",() => {
+
+    filterButtons.forEach(item =>
+      item.classList.remove("active")
+    );
+
+    button.classList.add("active");
+
+    currentFilter = button.dataset.filter;
+
+    renderAlbums();
+
+  });
+
+});
+
+
+/* =====================================
+   12. 3D ALBUM EFFECT
+===================================== */
+
+function initializeTilt() {
+
+  const cards =
+    document.querySelectorAll(".album-card");
+
+  const finePointer =
+    window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+
+  if (!finePointer) return;
+
+  cards.forEach(card => {
+
+    if (card.dataset.tiltReady) return;
+
+    card.dataset.tiltReady = "true";
+
+    card.addEventListener("pointermove",event => {
+
+      const rect =
+        card.getBoundingClientRect();
+
+      const x = event.clientX - rect.left;
+
+      const y = event.clientY - rect.top;
+
+      const centerX = rect.width / 2;
+
+      const centerY = rect.height / 2;
+
+      const rotateY =
+        ((x - centerX) / centerX) * 8;
+
+      const rotateX =
+        ((centerY - y) / centerY) * 8;
+
+      card.style.transform =
+        `perspective(1000px)
+         rotateX(${rotateX}deg)
+         rotateY(${rotateY}deg)
+         translateY(-6px)`;
+
+    });
+
+    card.addEventListener("pointerleave",() => {
+
+      card.style.transform =
+        "perspective(1000px) rotateX(0) rotateY(0)";
+
+    });
+
+  });
+
+}
+
+
+/* =====================================
+   13. BROWSER BACK/FORWARD SUPPORT
+===================================== */
+
+window.addEventListener("popstate",() => {
+
+  const params =
+    new URLSearchParams(window.location.search);
+
+  const albumId =
+    params.get("album");
+
+  const album =
+    projects.find(item => item.id === albumId);
+
+  if (album) {
+
+    selectAlbum(album.id,false);
+
+  } else {
+
+    showFirstAlbum();
+
+  }
+
+});
+
+
+/* =====================================
+   14. LIVE COLLECTION STATISTICS
+===================================== */
+
+function updateStatistics() {
+
+  const totalTracks = projects.reduce(
+    (total,album) => total + album.tracks.length,
+    0
+  );
+
+  document.getElementById("projectCount")
+    .textContent =
+      String(projects.length).padStart(2,"0");
+
+  document.getElementById("trackCount")
+    .textContent =
+      String(totalTracks).padStart(2,"0");
+
+}
+
+
+/* =====================================
+   15. PAGE INITIALIZATION
+===================================== */
+
+function initializeAlbumPage() {
+
+  renderAlbums();
+
+  updateStatistics();
+
+  const params =
+    new URLSearchParams(window.location.search);
+
+  const requestedAlbum =
+    params.get("album");
+
+  const albumExists = projects.find(album =>
+    album.id === requestedAlbum
+  );
+
+  if (albumExists) {
+
+    // Open the album requested from the homepage.
+
+    selectAlbum(requestedAlbum,false);
+
+  } else {
+
+    showFirstAlbum();
+
+  }
+
+}
+
+initializeAlbumPage();
+
+console.log("POPCAAN ALBUM LIBRARY INITIALIZED");
+
+console.log("Album projects loaded:",projects.length);
+
+</script>
+
+</body>
+</html>

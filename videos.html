@@ -1,0 +1,2862 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Popcaan Videos | POPCAAN MUSIC WORLD</title>
+
+<meta name="description" content="Discover Popcaan music videos, official YouTube uploads, visualizers and a searchable 100-entry video collection.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+
+/* =========================================
+   01. DESIGN SYSTEM
+========================================= */
+
+:root {
+  --bg: #080b10;
+  --surface: #101620;
+  --surface2: #151e2a;
+  --border: rgba(255,255,255,.09);
+  --lime: #b7f34a;
+  --blue: #3977ff;
+  --cyan: #54e2db;
+  --white: #f5f7fb;
+  --muted: #929cab;
+
+  --heading: 'Space Grotesk', sans-serif;
+  --body: 'Inter', sans-serif;
+  --code: 'JetBrains Mono', monospace;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: var(--body);
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+::selection {
+  background: var(--lime);
+  color: #080b10;
+}
+
+.container {
+  width: min(1300px,90%);
+  margin: auto;
+}
+
+.section {
+  padding: 85px 0;
+}
+
+.tag {
+  display: block;
+  color: var(--lime);
+  font-family: var(--code);
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+.heading {
+  font-family: var(--heading);
+  font-size: clamp(31px,5vw,52px);
+  line-height: 1.12;
+  margin-bottom: 15px;
+}
+
+.heading span {
+  color: var(--lime);
+}
+
+.description {
+  max-width: 650px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 20px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 800;
+  border: 1px solid transparent;
+  transition: .3s;
+}
+
+.btn-primary {
+  background: var(--lime);
+  color: #080b10;
+}
+
+.btn-primary:hover {
+  background: white;
+  transform: translateY(-3px);
+}
+
+.btn-outline {
+  background: rgba(255,255,255,.04);
+  color: white;
+  border-color: var(--border);
+}
+
+.btn-outline:hover {
+  border-color: var(--lime);
+  color: var(--lime);
+}
+
+
+/* =========================================
+   02. NAVIGATION
+========================================= */
+
+header {
+  height: 82px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(8,11,16,.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+  width: min(1400px,92%);
+  height: 100%;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  font-family: var(--heading);
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.brand span {
+  color: var(--lime);
+}
+
+.brand small {
+  display: block;
+  color: var(--muted);
+  font-family: var(--code);
+  font-size: 8px;
+  letter-spacing: 3px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.nav-links a {
+  color: #b5bdc9;
+  font-size: 11px;
+  font-weight: 600;
+  transition: .3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--lime);
+}
+
+.nav-cta {
+  padding: 11px 15px;
+  background: var(--lime);
+  color: #080b10 !important;
+  border-radius: 4px;
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 23px;
+}
+
+
+/* =========================================
+   03. CINEMATIC HERO
+========================================= */
+
+.hero {
+  min-height: 530px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      90deg,
+      #080b10 5%,
+      rgba(8,11,16,.91) 47%,
+      rgba(8,11,16,.40)
+    ),
+    linear-gradient(0deg,#080b10,transparent 75%),
+    url("https://images.complex.com/complex/image/upload/q_auto,f_auto,g_center,c_fill,dpr_auto,w_1000,h_1200/v1755118690/CS_BrandArtist_Mobile_Popcaan_4x5_aca07i.png")
+    right center/cover no-repeat;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  background: var(--blue);
+  filter: blur(180px);
+  opacity: .17;
+  left: -200px;
+}
+
+.hero-content {
+  width: min(1250px,88%);
+  margin: auto;
+  position: relative;
+  z-index: 2;
+  animation: reveal 1s ease;
+}
+
+.breadcrumb {
+  font-family: var(--code);
+  font-size: 10px;
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+
+.breadcrumb a {
+  color: var(--lime);
+}
+
+.hero-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(183,243,74,.08);
+  border: 1px solid rgba(183,243,74,.25);
+  border-radius: 30px;
+  color: var(--lime);
+  font-family: var(--code);
+  font-size: 10px;
+  padding: 10px 14px;
+}
+
+.live-dot {
+  height: 7px;
+  width: 7px;
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 12px var(--lime);
+  animation: pulse 1.5s infinite;
+}
+
+.hero h1 {
+  font-family: var(--heading);
+  font-size: clamp(60px,10vw,112px);
+  line-height: .96;
+  letter-spacing: -5px;
+  margin: 28px 0 22px;
+}
+
+.hero h1 span {
+  color: var(--lime);
+}
+
+.hero p {
+  max-width: 590px;
+  color: #c1c9d4;
+  font-size: 14px;
+  line-height: 1.9;
+  margin-bottom: 28px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+
+/* =========================================
+   04. STATISTICS
+========================================= */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 14px;
+  margin-top: -18px;
+  position: relative;
+  z-index: 5;
+}
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 22px;
+  transition: .3s;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--lime);
+}
+
+.stat-card i {
+  color: var(--lime);
+  font-size: 20px;
+  margin-bottom: 13px;
+}
+
+.stat-card h2 {
+  font-family: var(--heading);
+  font-size: 29px;
+}
+
+.stat-card p {
+  color: var(--muted);
+  font-family: var(--code);
+  font-size: 9px;
+  margin-top: 5px;
+}
+
+
+/* =========================================
+   05. FEATURED PLAYERS
+========================================= */
+
+.featured-section {
+  padding-top: 95px;
+}
+
+.player-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 20px;
+  margin-top: 35px;
+}
+
+.player-card {
+  overflow: hidden;
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  transition: .3s;
+}
+
+.player-card:hover {
+  border-color: var(--lime);
+  transform: translateY(-4px);
+}
+
+.player-frame {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  border: 0;
+  background: #000;
+}
+
+.player-info {
+  padding: 17px;
+}
+
+.player-info h3 {
+  font-family: var(--heading);
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.player-info p {
+  color: var(--lime);
+  font-family: var(--code);
+  font-size: 9px;
+}
+
+
+/* =========================================
+   06. VIDEO LIBRARY CONTROLS
+========================================= */
+
+.library-section {
+  background: #0c1119;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 35px;
+}
+
+.search-box {
+  display: flex;
+  flex: 1;
+  min-width: 250px;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.search-box input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 15px;
+  color: white;
+  font-size: 12px;
+}
+
+.search-box input::placeholder {
+  color: #697587;
+}
+
+.search-box button {
+  padding: 0 18px;
+  color: #080b10;
+  background: var(--lime);
+  border: none;
+}
+
+.select-box {
+  min-height: 48px;
+  padding: 0 14px;
+  background: var(--surface);
+  color: white;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  outline: none;
+  font-size: 11px;
+}
+
+.select-box option {
+  background: var(--surface);
+  color: white;
+}
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 22px 0;
+}
+
+.filter-btn {
+  padding: 10px 15px;
+  color: #b5bdc9;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  font-size: 10px;
+  font-weight: 700;
+  transition: .3s;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  background: var(--lime);
+  color: #080b10;
+  border-color: var(--lime);
+}
+
+.results-bar {
+  padding: 20px 0;
+  margin-bottom: 23px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.results-bar p {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.results-bar strong {
+  color: var(--lime);
+}
+
+.reset-btn {
+  background: transparent;
+  border: none;
+  color: var(--lime);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+
+/* =========================================
+   07. VIDEO CARDS WITH PICTURES
+========================================= */
+
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 17px;
+}
+
+.video-card {
+  min-width: 0;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  transition:
+    transform .3s,
+    border-color .3s,
+    box-shadow .3s;
+  animation: reveal .4s ease both;
+}
+
+.video-card:hover {
+  transform: translateY(-7px);
+  border-color: var(--lime);
+  box-shadow: 0 20px 40px rgba(0,0,0,.3);
+}
+
+.video-picture {
+  width: 100%;
+  aspect-ratio: 16/10;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 80% 20%,rgba(57,119,255,.5),transparent 45%),
+    #111b2a;
+}
+
+.video-picture img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .5s;
+}
+
+.video-card:hover .video-picture img {
+  transform: scale(1.09);
+}
+
+.video-picture::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(0,0,0,.05),
+    rgba(0,0,0,.15) 60%,
+    rgba(0,0,0,.55)
+  );
+}
+
+.video-number {
+  position: absolute;
+  z-index: 3;
+  top: 11px;
+  left: 11px;
+  padding: 6px 8px;
+  border-radius: 4px;
+  color: white;
+  background: rgba(0,0,0,.75);
+  font-family: var(--code);
+  font-size: 9px;
+}
+
+.play-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  background: rgba(0,0,0,.08);
+}
+
+.play-circle {
+  width: 47px;
+  height: 47px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #080b10;
+  background: var(--lime);
+  box-shadow: 0 8px 25px rgba(0,0,0,.3);
+  transition: .3s;
+}
+
+.video-card:hover .play-circle {
+  transform: scale(1.15);
+}
+
+.video-info {
+  padding: 15px;
+}
+
+.video-status {
+  display: inline-block;
+  padding: 5px 7px;
+  margin-bottom: 10px;
+  border-radius: 3px;
+  background: rgba(183,243,74,.08);
+  border: 1px solid rgba(183,243,74,.2);
+  color: var(--lime);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .4px;
+}
+
+.video-status.official {
+  color: var(--cyan);
+  background: rgba(84,226,219,.08);
+  border-color: rgba(84,226,219,.2);
+}
+
+.video-info h3 {
+  font-family: var(--heading);
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 7px;
+  overflow-wrap: anywhere;
+}
+
+.video-info p {
+  color: var(--muted);
+  font-family: var(--code);
+  font-size: 9px;
+}
+
+.video-open {
+  width: 100%;
+  min-height: 37px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  background: rgba(183,243,74,.07);
+  border: 1px solid rgba(183,243,74,.2);
+  border-radius: 4px;
+  color: var(--lime);
+  padding: 10px;
+  margin-top: 13px;
+  font-size: 9px;
+  font-weight: 800;
+  transition: .3s;
+}
+
+.video-open:hover {
+  background: var(--lime);
+  color: #080b10;
+}
+
+.empty-state {
+  grid-column: 1/-1;
+  padding: 55px 20px;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.empty-state i {
+  color: var(--lime);
+  font-size: 35px;
+  margin-bottom: 15px;
+  display: block;
+}
+
+
+/* =========================================
+   08. PAGINATION
+========================================= */
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 37px;
+}
+
+.page-btn {
+  min-width: 39px;
+  min-height: 39px;
+  padding: 8px;
+  border-radius: 5px;
+  background: var(--surface);
+  color: #b5bdc9;
+  border: 1px solid var(--border);
+  font-size: 11px;
+  transition: .3s;
+}
+
+.page-btn.active,
+.page-btn:hover:not(:disabled) {
+  background: var(--lime);
+  color: #080b10;
+  border-color: var(--lime);
+}
+
+.page-btn:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+
+
+/* =========================================
+   09. OFFICIAL CHANNEL PANEL
+========================================= */
+
+.official-panel {
+  background:
+    radial-gradient(circle at 90% 20%,rgba(57,119,255,.18),transparent 40%),
+    #101722;
+}
+
+.official-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,.025);
+  border-radius: 10px;
+  padding: 40px;
+}
+
+.official-box h2 {
+  font-family: var(--heading);
+  font-size: clamp(27px,4vw,43px);
+  margin-bottom: 12px;
+}
+
+.official-box p {
+  max-width: 600px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.youtube-icon {
+  color: #ff3030;
+  font-size: 90px;
+  flex-shrink: 0;
+}
+
+
+/* =========================================
+   10. FOOTER
+========================================= */
+
+footer {
+  background: #06090d;
+  padding: 60px 0 25px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 40px;
+  padding-bottom: 40px;
+}
+
+.footer-description {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.9;
+  max-width: 390px;
+  margin-top: 15px;
+}
+
+.footer-column h4 {
+  color: var(--lime);
+  font-family: var(--code);
+  font-size: 11px;
+  margin-bottom: 18px;
+}
+
+.footer-column a {
+  display: block;
+  color: #9da7b6;
+  font-size: 11px;
+  margin: 13px 0;
+  transition: .3s;
+}
+
+.footer-column a:hover {
+  color: var(--lime);
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-top: 1px solid var(--border);
+  padding-top: 22px;
+}
+
+.footer-bottom p {
+  color: #697485;
+  font-family: var(--code);
+  font-size: 9px;
+}
+
+
+/* =========================================
+   11. FLOATING YOUTUBE
+========================================= */
+
+.youtube-float {
+  position: fixed;
+  z-index: 900;
+  right: 24px;
+  bottom: 24px;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #ff3030;
+  color: white;
+  font-size: 22px;
+  box-shadow: 0 8px 30px rgba(0,0,0,.4);
+  transition: .3s;
+}
+
+.youtube-float:hover {
+  transform: scale(1.12);
+}
+
+
+/* =========================================
+   12. ANIMATIONS
+========================================= */
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%,100% { opacity: 1; }
+  50% { opacity: .35; }
+}
+
+
+/* =========================================
+   13. RESPONSIVE
+========================================= */
+
+@media(max-width:1100px) {
+  .video-grid {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+  }
+}
+
+@media(max-width:800px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 81px;
+    left: 0;
+    width: 100%;
+    background: #0b1018;
+    border-bottom: 1px solid var(--border);
+    padding: 25px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .video-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+  .player-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .official-box {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 30px;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .footer-grid > div:first-child {
+    grid-column: 1/-1;
+  }
+}
+
+@media(max-width:520px) {
+  .section {
+    padding: 65px 0;
+  }
+
+  .hero {
+    min-height: 480px;
+    background-position: 65% center;
+  }
+
+  .hero h1 {
+    letter-spacing: -3px;
+  }
+
+  .toolbar {
+    flex-direction: column;
+  }
+
+  .search-box {
+    min-height: 48px;
+  }
+
+  .select-box {
+    width: 100%;
+    min-height: 46px;
+  }
+
+  .video-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-card {
+    padding: 17px;
+  }
+
+  .stat-card h2 {
+    font-size: 25px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-grid > div:first-child {
+    grid-column: auto;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =====================================
+     HEADER AND NAVIGATION
+===================================== -->
+
+<header>
+
+  <div class="navbar">
+
+    <a href="index.html" class="brand">
+      POPCAAN<span>.</span>
+      <small>MUSIC WORLD</small>
+    </a>
+
+    <button class="menu-toggle"
+      id="menuToggle"
+      aria-label="Open navigation"
+      aria-expanded="false">
+
+      <i class="fa-solid fa-bars"></i>
+
+    </button>
+
+    <nav class="nav-links" id="navLinks">
+
+      <a href="index.html">HOME</a>
+
+      <a href="album.html">ALBUMS</a>
+
+      <a href="singles.html">SINGLES</a>
+
+      <a href="featured.html">FEATURED</a>
+
+      <a href="videos.html" class="active">VIDEOS</a>
+
+      <a href="audio.html">AUDIO</a>
+
+      <a href="latest.html">LATEST</a>
+
+      <a href="https://www.youtube.com/@PopcaanMusic"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="nav-cta">
+
+        OFFICIAL YOUTUBE
+
+      </a>
+
+    </nav>
+
+  </div>
+
+</header>
+
+
+<main>
+
+<!-- =====================================
+     CINEMATIC HERO
+===================================== -->
+
+<section class="hero">
+
+  <div class="hero-content">
+
+    <div class="breadcrumb">
+
+      <a href="index.html">HOME</a>
+
+      / VIDEO LIBRARY
+
+    </div>
+
+    <div class="hero-label">
+
+      <span class="live-dot"></span>
+
+      POPCAAN MUSIC VIDEO ARCHIVE
+
+    </div>
+
+    <h1>
+
+      WATCH THE<br>
+
+      <span>UNRULY.</span>
+
+    </h1>
+
+    <p>
+
+      Explore Popcaan's music videos, visualizers,
+      performances and video discovery collection.
+
+      Discover the visuals of Jamaican Dancehall
+      through YouTube and official artist sources.
+
+    </p>
+
+    <div class="hero-actions">
+
+      <a href="#videoLibrary" class="btn btn-primary">
+
+        <i class="fa-solid fa-play"></i>
+
+        EXPLORE 100 VIDEOS
+
+      </a>
+
+      <a href="https://www.youtube.com/@PopcaanMusic"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="btn btn-outline">
+
+        <i class="fa-brands fa-youtube"></i>
+
+        OFFICIAL CHANNEL
+
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================
+     STATISTICS
+===================================== -->
+
+<section class="container">
+
+  <div class="stats">
+
+    <div class="stat-card">
+
+      <i class="fa-solid fa-clapperboard"></i>
+
+      <h2 id="videoTotal">100</h2>
+
+      <p>VIDEO DISCOVERY ENTRIES</p>
+
+    </div>
+
+    <div class="stat-card">
+
+      <i class="fa-solid fa-circle-check"></i>
+
+      <h2 id="directTotal">17</h2>
+
+      <p>DIRECT VIDEO LINKS</p>
+
+    </div>
+
+    <div class="stat-card">
+
+      <i class="fa-solid fa-images"></i>
+
+      <h2>100</h2>
+
+      <p>PICTURE CARDS</p>
+
+    </div>
+
+    <div class="stat-card">
+
+      <i class="fa-brands fa-youtube"></i>
+
+      <h2>FREE</h2>
+
+      <p>VIDEO DISCOVERY</p>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================
+     FEATURED VIDEO PLAYERS
+===================================== -->
+
+<section class="section featured-section">
+
+  <div class="container">
+
+    <span class="tag">// 01. FEATURED VIDEOS</span>
+
+    <h2 class="heading">
+
+      WATCH <span>FEATURED VISUALS.</span>
+
+    </h2>
+
+    <p class="description">
+
+      Watch selected Popcaan videos directly using
+      YouTube's embedded video player.
+
+    </p>
+
+
+    <div class="player-grid">
+
+      <article class="player-card">
+
+        <iframe
+          class="player-frame"
+          src="https://www.youtube-nocookie.com/embed/nCkqzLNE9W8"
+          title="Popcaan We Caa Done featuring Drake official video"
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen>
+        </iframe>
+
+        <div class="player-info">
+
+          <h3>We Caa Done</h3>
+
+          <p>POPCAAN FT. DRAKE</p>
+
+        </div>
+
+      </article>
+
+
+      <article class="player-card">
+
+        <iframe
+          class="player-frame"
+          src="https://www.youtube-nocookie.com/embed/3xUFh_6N0IY"
+          title="Popcaan Next To Me featuring Toni-Ann Singh"
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen>
+        </iframe>
+
+        <div class="player-info">
+
+          <h3>Next To Me</h3>
+
+          <p>POPCAAN FT. TONI-ANN SINGH</p>
+
+        </div>
+
+      </article>
+
+
+      <article class="player-card">
+
+        <iframe
+          class="player-frame"
+          src="https://www.youtube-nocookie.com/embed/xRC_U4uSuYI"
+          title="Popcaan Skeleton Cartier official video"
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen>
+        </iframe>
+
+        <div class="player-info">
+
+          <h3>Skeleton Cartier</h3>
+
+          <p>POPCAAN</p>
+
+        </div>
+
+      </article>
+
+
+      <article class="player-card">
+
+        <iframe
+          class="player-frame"
+          src="https://www.youtube-nocookie.com/embed/d0UdGKrvMno"
+          title="Popcaan Life Still a Gwaan official video"
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen>
+        </iframe>
+
+        <div class="player-info">
+
+          <h3>Life Still a Gwaan</h3>
+
+          <p>POPCAAN · OFFICIAL VIDEO</p>
+
+        </div>
+
+      </article>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================
+     VIDEO DISCOVERY LIBRARY
+===================================== -->
+
+<section class="section library-section"
+  id="videoLibrary">
+
+  <div class="container">
+
+    <span class="tag">// 02. COMPLETE VIDEO LIBRARY</span>
+
+    <h2 class="heading">
+
+      100 <span>VIDEO ENTRIES.</span>
+
+    </h2>
+
+    <p class="description">
+
+      Browse Popcaan's historical music-video titles
+      and additional song-video discoveries.
+
+      Cards with confirmed video IDs use YouTube
+      thumbnails. Other cards use artist artwork
+      and take you to a YouTube search.
+
+    </p>
+
+
+    <!-- SEARCH -->
+
+    <div class="toolbar">
+
+      <div class="search-box">
+
+        <input
+          id="videoSearch"
+          type="search"
+          placeholder="Search Popcaan videos..."
+          aria-label="Search video titles">
+
+        <button id="searchButton"
+          aria-label="Search">
+
+          <i class="fa-solid fa-magnifying-glass"></i>
+
+        </button>
+
+      </div>
+
+
+      <!-- YEAR FILTER -->
+
+      <select id="yearFilter"
+        class="select-box"
+        aria-label="Filter by year">
+
+        <option value="all">ALL YEARS</option>
+
+      </select>
+
+
+      <!-- SORT -->
+
+      <select id="sortFilter"
+        class="select-box"
+        aria-label="Sort videos">
+
+        <option value="oldest">OLDEST FIRST</option>
+
+        <option value="newest">NEWEST FIRST</option>
+
+        <option value="az">TITLE A–Z</option>
+
+        <option value="za">TITLE Z–A</option>
+
+      </select>
+
+    </div>
+
+
+    <!-- CATEGORY FILTERS -->
+
+    <div class="filter-row">
+
+      <button class="filter-btn active"
+        data-category="all">
+
+        ALL 100
+
+      </button>
+
+      <button class="filter-btn"
+        data-category="catalogued">
+
+        HISTORICAL LIST
+
+      </button>
+
+      <button class="filter-btn"
+        data-category="discovery">
+
+        MORE DISCOVERY
+
+      </button>
+
+      <button class="filter-btn"
+        data-category="direct">
+
+        VERIFIED LINKS
+
+      </button>
+
+    </div>
+
+
+    <!-- RESULTS -->
+
+    <div class="results-bar">
+
+      <p id="resultsText" aria-live="polite">
+        Loading videos...
+      </p>
+
+      <button class="reset-btn" id="resetFilters">
+
+        <i class="fa-solid fa-rotate-left"></i>
+
+        RESET FILTERS
+
+      </button>
+
+    </div>
+
+
+    <!-- VIDEO CARDS -->
+
+    <div class="video-grid" id="videoGrid">
+
+      <!-- Video cards generated using JavaScript -->
+
+    </div>
+
+
+    <!-- PAGINATION -->
+
+    <div class="pagination" id="pagination">
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================
+     OFFICIAL VIDEO CHANNEL
+===================================== -->
+
+<section class="section official-panel">
+
+  <div class="container">
+
+    <div class="official-box">
+
+      <div>
+
+        <span class="tag">// 03. OFFICIAL VIDEO SOURCE</span>
+
+        <h2>
+
+          FOLLOW THE
+
+          <span style="color:var(--lime)">UNRULY.</span>
+
+        </h2>
+
+        <p>
+
+          Visit Popcaan's official website and YouTube
+          channel to discover verified music videos,
+          visualizers and fresh releases.
+
+          Support the artist by watching the music
+          through his official channel.
+
+        </p>
+
+        <br>
+
+        <a href="https://officialpopcaan.com/videos/"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="btn btn-primary">
+
+          <i class="fa-solid fa-film"></i>
+
+          OFFICIAL VIDEO ARCHIVE
+
+        </a>
+
+        <a href="https://www.youtube.com/@PopcaanMusic"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="btn btn-outline">
+
+          <i class="fa-brands fa-youtube"></i>
+
+          YOUTUBE CHANNEL
+
+        </a>
+
+      </div>
+
+      <i class="fa-brands fa-youtube youtube-icon"></i>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================
+     MORE MUSIC PAGES
+===================================== -->
+
+<section class="section">
+
+  <div class="container">
+
+    <span class="tag">// 04. MORE MUSIC DISCOVERY</span>
+
+    <h2 class="heading">
+
+      KEEP <span>EXPLORING.</span>
+
+    </h2>
+
+    <p class="description">
+
+      Explore other collections across
+      Popcaan Music World.
+
+    </p>
+
+    <div style="
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+      gap:14px;
+      margin-top:30px;
+    ">
+
+      <a href="album.html" class="video-card">
+
+        <div class="video-info">
+
+          <h3>ALBUMS</h3>
+
+          <p>PROJECT LIBRARY</p>
+
+        </div>
+
+      </a>
+
+
+      <a href="singles.html" class="video-card">
+
+        <div class="video-info">
+
+          <h3>SOLO SINGLES</h3>
+
+          <p>151 SONG TARGET</p>
+
+        </div>
+
+      </a>
+
+
+      <a href="featured.html" class="video-card">
+
+        <div class="video-info">
+
+          <h3>FEATURED SONGS</h3>
+
+          <p>GUEST APPEARANCES</p>
+
+        </div>
+
+      </a>
+
+
+      <a href="audio.html" class="video-card">
+
+        <div class="video-info">
+
+          <h3>AUDIO COLLECTION</h3>
+
+          <p>MUSIC DISCOVERY</p>
+
+        </div>
+
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+</main>
+
+
+<!-- =====================================
+     FOOTER
+===================================== -->
+
+<footer>
+
+  <div class="container">
+
+    <div class="footer-grid">
+
+      <div>
+
+        <a href="index.html" class="brand">
+
+          POPCAAN<span>.</span>
+
+          <small>MUSIC WORLD</small>
+
+        </a>
+
+        <p class="footer-description">
+
+          An independent music discovery platform
+          celebrating Popcaan and Jamaican Dancehall.
+
+          Discover music, explore albums and enjoy
+          official music-video destinations.
+
+        </p>
+
+      </div>
+
+
+      <div class="footer-column">
+
+        <h4>DISCOVER MUSIC</h4>
+
+        <a href="index.html">Home</a>
+
+        <a href="album.html">Albums</a>
+
+        <a href="singles.html">Solo Singles</a>
+
+        <a href="featured.html">Featured Songs</a>
+
+        <a href="videos.html">Videos</a>
+
+        <a href="audio.html">Audio</a>
+
+      </div>
+
+
+      <div class="footer-column">
+
+        <h4>OFFICIAL LINKS</h4>
+
+        <a href="https://officialpopcaan.com/"
+           target="_blank"
+           rel="noopener noreferrer">
+
+          Official Website
+
+        </a>
+
+        <a href="https://officialpopcaan.com/videos/"
+           target="_blank"
+           rel="noopener noreferrer">
+
+          Official Videos
+
+        </a>
+
+        <a href="https://www.youtube.com/@PopcaanMusic"
+           target="_blank"
+           rel="noopener noreferrer">
+
+          YouTube
+
+        </a>
+
+        <a href="https://instagram.com/popcaanmusic"
+           target="_blank"
+           rel="noopener noreferrer">
+
+          Instagram
+
+        </a>
+
+        <a href="contact.html">Contact</a>
+
+      </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+      <p>© 2026 POPCAAN MUSIC WORLD</p>
+
+      <p>
+        INDEPENDENT FAN PROJECT · NOT AFFILIATED WITH POPCAAN
+      </p>
+
+    </div>
+
+  </div>
+
+</footer>
+
+
+<!-- FLOATING YOUTUBE -->
+
+<a href="https://www.youtube.com/@PopcaanMusic"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="youtube-float"
+   aria-label="Visit Popcaan YouTube channel">
+
+  <i class="fa-brands fa-youtube"></i>
+
+</a>
+
+
+<!-- =====================================
+     JAVASCRIPT DATABASE
+===================================== -->
+
+<script>
+
+/*
+====================================================
+01. VIDEO DATABASE
+====================================================
+
+100 VIDEO DISCOVERY ENTRIES
+
+26 historical video-title entries
+74 additional song/video discovery entries
+
+The discovery entries are not all separately
+verified official music-video uploads.
+
+Confirmed video IDs are stored in VERIFIED_VIDEOS.
+*/
+
+
+const VIDEO_ROWS = `Dream|2010|catalogued
+Clean|2011|catalogued
+Only Man She Want|2011|catalogued
+Ravin|2011|catalogued
+Party Shot|2012|catalogued
+Fry Yiy|2012|catalogued
+The System|2012|catalogued
+Girls Medley|2012|catalogued
+Unruly Rave|2013|catalogued
+So We Do It|2013|catalogued
+Violate|2014|catalogued
+Everything Nice|2014|catalogued
+Love Yuh Bad|2015|catalogued
+Rup Rup (Bad Inna Real Life)|2015|catalogued
+Unruly Prayer|2015|catalogued
+Way Up|2015|catalogued
+Dem Wa Fi Know|2015|catalogued
+Ova Dweet|2016|catalogued
+Wicked Man Ting|2016|catalogued
+Please Forgive Me|2016|catalogued
+Saturnz Barz|2017|catalogued
+El Chapo|2017|catalogued
+Wine For Me|2018|catalogued
+Firm and Strong|2019|catalogued
+Silence|2018|catalogued
+Skeleton Cartier|2022|catalogued
+Where We Come From|2014|discovery
+We Caa Done|2023|discovery
+Next To Me|2022|discovery
+Promise|2020|discovery
+Body So Good|2018|discovery
+Dun Rich|2018|discovery
+Family|2017|discovery
+My Type|2018|discovery
+Nothing Without God|2025|discovery
+Elevate|2022|discovery
+St Thomas Native|2023|discovery
+Life Still a Gwaan|2026|discovery
+Immortal Life|2025|discovery
+Where Would I Be|2026|discovery
+Celebrate|2023|discovery
+Light One|2023|discovery
+Greatness|2023|discovery
+With You|2023|discovery
+Barbie Dolly|2023|discovery
+Millionz|2023|discovery
+No Expectations|2023|discovery
+Aboboyaa|2023|discovery
+Defeat The Struggle|2023|discovery
+Freshness|2023|discovery
+Teach Me|2023|discovery
+11th Commandment|2023|discovery
+Cry Fi Ya Body|2023|discovery
+Set It|2023|discovery
+New Benz|2023|discovery
+Past Life|2023|discovery
+Memories|2023|discovery
+Great Is He Album Trailer|2023|discovery
+Stronger Now|2017|discovery
+Up Forever|2017|discovery
+Anytime|2017|discovery
+Addicted|2017|discovery
+Rich & Bad|2017|discovery
+Bullet Proof|2018|discovery
+Weed Settingz|2018|discovery
+In Love|2017|discovery
+Real Thugz|2017|discovery
+Unruly King|2017|discovery
+Jungle Justice|2017|discovery
+It Real|2017|discovery
+Dem a Knock Off (Killy Killy)|2015|discovery
+Junction|2015|discovery
+Mad Me|2015|discovery
+Mama Pray fa Me|2015|discovery
+Slap One|2015|discovery
+Inna Yuh Belly|2015|discovery
+Testify|2015|discovery
+My God|2015|discovery
+Gal Farm|2015|discovery
+Weed Is My Best Friend|2015|discovery
+God Alone|2015|discovery
+Homemade|2015|discovery
+Fiesty Chat|2016|discovery
+High All Day|2016|discovery
+Never Get Pick|2016|discovery
+Kill Badmind|2016|discovery
+Never Sober|2016|discovery
+So Lie|2016|discovery
+VVIP|2016|discovery
+Warrior|2016|discovery
+Man a Murdera|2016|discovery
+World Cup|2016|discovery
+Bad Ah Yard|2016|discovery
+Dutty Dread|2016|discovery
+Up Top|2016|discovery
+Fully Auto|2016|discovery
+Fresh Jordan|2016|discovery
+Christmas Gift|2016|discovery
+New Money|2017|discovery`;
+
+
+/* =====================================
+   02. PARSE VIDEO DATABASE
+===================================== */
+
+function slugify(text) {
+
+  return text
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g,"")
+    .replace(/[^a-z0-9]+/g,"-")
+    .replace(/^-|-$/g,"");
+
+}
+
+
+const videos = VIDEO_ROWS.trim()
+  .split(/\r?\n/)
+  .map((row,index) => {
+
+    const [title,year,category] = row.split("|");
+
+    return {
+
+      id: slugify(title),
+
+      number: index+1,
+
+      title: title.trim(),
+
+      year: Number(year),
+
+      category: category.trim()
+
+    };
+
+  })
+  .filter(video => video.id);
+
+
+/* =====================================
+   03. VERIFIED DIRECT YOUTUBE VIDEOS
+===================================== */
+
+const VERIFIED_VIDEOS = {
+
+  "where-we-come-from": "lj-gNG4NAQE",
+
+  "we-caa-done": "nCkqzLNE9W8",
+
+  "next-to-me": "3xUFh_6N0IY",
+
+  "skeleton-cartier": "xRC_U4uSuYI",
+
+  "best-blessed": "77gTTB4_gvA",
+
+  "win": "ZjVAGAkpgHw",
+
+  "promise": "tDsfZVrs3j8",
+
+  "wine-for-me": "zOxrqySFK4M",
+
+  "cream": "W7UedWQiLC8",
+
+  "life-still-a-gwaan": "d0UdGKrvMno",
+
+  "nothing-without-god": "1WzzjqlXqb4",
+
+  "family": "7CJ1LGcsdYs",
+
+  "el-chapo": "DH9MQNECtd8",
+
+  "st-thomas-native": "VlLk7231wgk",
+
+  "elevate": "4UCEqqqDHsU",
+
+  "everything-nice": "Rom4qWtEkMA",
+
+  "great-is-he-album-trailer": "TjJZNdLSexU"
+
+};
+
+
+/* =====================================
+   04. SPECIAL EDITORIAL IMAGE THUMBNAILS
+===================================== */
+
+// These are illustrative images of Popcaan,
+// not claims of exact video thumbnails.
+
+const SPECIAL_IMAGES = {
+
+  "silence":
+    "https://is1-ssl.mzstatic.com/image/thumb/Video124/v4/78/b8/a7/78b8a764-0782-68cc-a11f-499698e13d89/757284216794_US6KA1990443.jpg/720x405mv.jpg",
+
+  "greatness":
+    "https://is1-ssl.mzstatic.com/image/thumb/Video211/v4/74/2f/fe/742ffe53-b589-5c2c-7c66-adc8e4bf3308/Job1f427d86-0660-45e9-a2f1-dd80f879fd75-179539678-PreviewImage_preview_image_30000_video_sdr-Time1731457642573.png/1200x630mv.jpg"
+
+};
+
+
+const DEFAULT_ARTIST_IMAGE =
+  "https://images.complex.com/complex/image/upload/q_auto,f_auto,g_center,c_fill,dpr_auto,w_1000,h_1200/v1755118690/CS_BrandArtist_Mobile_Popcaan_4x5_aca07i.png";
+
+
+/* =====================================
+   05. DATABASE INTEGRITY
+===================================== */
+
+const EXPECTED_TOTAL = 100;
+
+const directVideos = Object.keys(VERIFIED_VIDEOS).length;
+
+const cataloguedVideos = videos.filter(
+  video => video.category === "catalogued"
+).length;
+
+const discoveryVideos = videos.filter(
+  video => video.category === "discovery"
+).length;
+
+
+if (videos.length !== EXPECTED_TOTAL) {
+
+  console.error(
+    "VIDEO COUNT ERROR:",
+    videos.length,
+    "Expected:",
+    EXPECTED_TOTAL
+  );
+
+}
+
+if (cataloguedVideos !== 26 || discoveryVideos !== 74) {
+
+  console.error(
+    "Video category count needs review.",
+    {cataloguedVideos,discoveryVideos}
+  );
+
+}
+
+
+document.getElementById("videoTotal")
+  .textContent = videos.length;
+
+document.getElementById("directTotal")
+  .textContent = directVideos;
+
+
+/* =====================================
+   06. DOM ELEMENTS
+===================================== */
+
+const videoGrid =
+  document.getElementById("videoGrid");
+
+const videoSearch =
+  document.getElementById("videoSearch");
+
+const yearFilter =
+  document.getElementById("yearFilter");
+
+const sortFilter =
+  document.getElementById("sortFilter");
+
+const resultsText =
+  document.getElementById("resultsText");
+
+const pagination =
+  document.getElementById("pagination");
+
+const filterButtons =
+  document.querySelectorAll(".filter-btn");
+
+
+/* =====================================
+   07. PAGE STATE
+===================================== */
+
+let currentCategory = "all";
+
+let currentPage = 1;
+
+const PAGE_SIZE = 20;
+
+
+/* =====================================
+   08. MOBILE NAVIGATION
+===================================== */
+
+const menuToggle =
+  document.getElementById("menuToggle");
+
+const navLinks =
+  document.getElementById("navLinks");
+
+
+menuToggle.addEventListener("click",() => {
+
+  const open =
+    navLinks.classList.toggle("open");
+
+  menuToggle.setAttribute(
+    "aria-expanded",
+    open
+  );
+
+  menuToggle.innerHTML = open
+    ? '<i class="fa-solid fa-xmark"></i>'
+    : '<i class="fa-solid fa-bars"></i>';
+
+});
+
+
+navLinks.querySelectorAll("a").forEach(link => {
+
+  link.addEventListener("click",() => {
+
+    navLinks.classList.remove("open");
+
+    menuToggle.setAttribute(
+      "aria-expanded",
+      "false"
+    );
+
+    menuToggle.innerHTML =
+      '<i class="fa-solid fa-bars"></i>';
+
+  });
+
+});
+
+
+/* =====================================
+   09. BUILD YEAR FILTER
+===================================== */
+
+const years = [
+  ...new Set(videos.map(video => video.year))
+].sort((a,b) => a-b);
+
+
+years.forEach(year => {
+
+  const option =
+    document.createElement("option");
+
+  option.value = year;
+
+  option.textContent = year;
+
+  yearFilter.appendChild(option);
+
+});
+
+
+/* =====================================
+   10. GET IMAGE FOR EACH VIDEO
+===================================== */
+
+function getVideoImage(video) {
+
+  const videoId =
+    VERIFIED_VIDEOS[video.id];
+
+  if (videoId) {
+
+    return `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
+
+  }
+
+  if (SPECIAL_IMAGES[video.id]) {
+
+    return SPECIAL_IMAGES[video.id];
+
+  }
+
+  // Artist artwork fallback for discovery entries.
+
+  return DEFAULT_ARTIST_IMAGE;
+
+}
+
+
+/* =====================================
+   11. GET VIDEO DESTINATION
+===================================== */
+
+function getVideoURL(video) {
+
+  const videoId =
+    VERIFIED_VIDEOS[video.id];
+
+  if (videoId) {
+
+    return "https://www.youtube.com/watch?v=" + videoId;
+
+  }
+
+  const query =
+    `Popcaan ${video.title} official video`;
+
+  return (
+    "https://www.youtube.com/results?search_query=" +
+    encodeURIComponent(query)
+  );
+
+}
+
+
+/* =====================================
+   12. DETERMINE VIDEO STATUS
+===================================== */
+
+function getVideoStatus(video) {
+
+  if (VERIFIED_VIDEOS[video.id]) {
+
+    return "direct";
+
+  }
+
+  if (video.category === "catalogued") {
+
+    return "catalogued";
+
+  }
+
+  return "discovery";
+
+}
+
+
+/* =====================================
+   13. SEARCH AND FILTER
+===================================== */
+
+function getFilteredVideos() {
+
+  const query =
+    videoSearch.value.trim().toLowerCase();
+
+  const selectedYear =
+    yearFilter.value;
+
+
+  let filtered = videos.filter(video => {
+
+    const searchable = [
+
+      video.title,
+
+      video.year,
+
+      video.category,
+
+      getVideoStatus(video)
+
+    ].join(" ").toLowerCase();
+
+
+    const matchesSearch =
+      searchable.includes(query);
+
+
+    const matchesYear =
+      selectedYear === "all" ||
+      String(video.year) === selectedYear;
+
+
+    const status =
+      getVideoStatus(video);
+
+
+    let matchesCategory = true;
+
+    if (currentCategory === "catalogued") {
+
+      matchesCategory =
+        video.category === "catalogued";
+
+    } else if (currentCategory === "discovery") {
+
+      matchesCategory =
+        video.category === "discovery";
+
+    } else if (currentCategory === "direct") {
+
+      matchesCategory =
+        Boolean(VERIFIED_VIDEOS[video.id]);
+
+    }
+
+
+    return matchesSearch &&
+      matchesYear &&
+      matchesCategory;
+
+  });
+
+
+  const sort = sortFilter.value;
+
+  if (sort === "newest") {
+
+    filtered.sort((a,b) =>
+      b.year-a.year ||
+      a.number-b.number
+    );
+
+  } else if (sort === "az") {
+
+    filtered.sort((a,b) =>
+      a.title.localeCompare(b.title)
+    );
+
+  } else if (sort === "za") {
+
+    filtered.sort((a,b) =>
+      b.title.localeCompare(a.title)
+    );
+
+  } else {
+
+    filtered.sort((a,b) =>
+      a.year-b.year ||
+      a.number-b.number
+    );
+
+  }
+
+
+  return filtered;
+
+}
+
+
+/* =====================================
+   14. CREATE VIDEO PICTURE
+===================================== */
+
+function createVideoPicture(video) {
+
+  const picture =
+    document.createElement("div");
+
+  picture.className = "video-picture";
+
+
+  const image =
+    document.createElement("img");
+
+  image.src = getVideoImage(video);
+
+  image.alt =
+    "Popcaan artwork for " + video.title;
+
+  image.loading = "lazy";
+
+  image.decoding = "async";
+
+
+  image.onerror = () => {
+
+    if (image.dataset.fallbackUsed !== "true") {
+
+      image.dataset.fallbackUsed = "true";
+
+      image.src = DEFAULT_ARTIST_IMAGE;
+
+    } else {
+
+      image.style.display = "none";
+
+    }
+
+  };
+
+
+  const number =
+    document.createElement("span");
+
+  number.className = "video-number";
+
+  number.textContent =
+    "#" + String(video.number).padStart(3,"0");
+
+
+  const overlay =
+    document.createElement("div");
+
+  overlay.className = "play-overlay";
+
+
+  const play =
+    document.createElement("span");
+
+  play.className = "play-circle";
+
+  play.innerHTML =
+    '<i class="fa-solid fa-play"></i>';
+
+
+  overlay.appendChild(play);
+
+  picture.append(
+    image,
+    number,
+    overlay
+  );
+
+
+  return picture;
+
+}
+
+
+/* =====================================
+   15. CREATE VIDEO CARD
+===================================== */
+
+function createVideoCard(video) {
+
+  const card =
+    document.createElement("article");
+
+  card.className = "video-card";
+
+
+  const picture =
+    createVideoPicture(video);
+
+
+  const information =
+    document.createElement("div");
+
+  information.className = "video-info";
+
+
+  const status =
+    document.createElement("span");
+
+
+  const hasDirectVideo =
+    Boolean(VERIFIED_VIDEOS[video.id]);
+
+
+  if (hasDirectVideo) {
+
+    status.className =
+      "video-status official";
+
+    status.textContent =
+      "DIRECT VIDEO LINK";
+
+  } else if (video.category === "catalogued") {
+
+    status.className =
+      "video-status";
+
+    status.textContent =
+      "HISTORICAL VIDEO TITLE";
+
+  } else {
+
+    status.className =
+      "video-status";
+
+    status.textContent =
+      "VIDEO DISCOVERY";
+
+  }
+
+
+  const title =
+    document.createElement("h3");
+
+  title.textContent =
+    video.title;
+
+
+  const details =
+    document.createElement("p");
+
+  details.textContent =
+    "POPCAAN · " + video.year;
+
+
+  const button =
+    document.createElement("a");
+
+  button.className = "video-open";
+
+  button.href = getVideoURL(video);
+
+  button.target = "_blank";
+
+  button.rel = "noopener noreferrer";
+
+
+  if (hasDirectVideo) {
+
+    button.innerHTML =
+      '<i class="fa-solid fa-play"></i> WATCH VIDEO';
+
+  } else {
+
+    button.innerHTML =
+      '<i class="fa-brands fa-youtube"></i> FIND VIDEO';
+
+  }
+
+
+  information.append(
+    status,
+    title,
+    details,
+    button
+  );
+
+
+  card.append(picture,information);
+
+
+  return card;
+
+}
+
+
+/* =====================================
+   16. PAGINATION
+===================================== */
+
+function addPageButton(label,page,active=false,disabled=false) {
+
+  const button =
+    document.createElement("button");
+
+  button.className =
+    "page-btn" + (active ? " active" : "");
+
+  button.textContent = label;
+
+  button.disabled = disabled;
+
+
+  button.addEventListener("click",() => {
+
+    currentPage = page;
+
+    renderVideos();
+
+    document.getElementById("videoLibrary")
+      .scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+
+  });
+
+
+  pagination.appendChild(button);
+
+}
+
+
+function renderPagination(totalPages) {
+
+  pagination.innerHTML = "";
+
+  if (totalPages <= 1) return;
+
+
+  addPageButton(
+    "‹",
+    currentPage-1,
+    false,
+    currentPage === 1
+  );
+
+
+  for (let page=1; page<=totalPages; page++) {
+
+    addPageButton(
+      String(page),
+      page,
+      currentPage === page
+    );
+
+  }
+
+
+  addPageButton(
+    "›",
+    currentPage+1,
+    false,
+    currentPage === totalPages
+  );
+
+}
+
+
+/* =====================================
+   17. RENDER VIDEO LIBRARY
+===================================== */
+
+function renderVideos() {
+
+  const filtered =
+    getFilteredVideos();
+
+  const total =
+    filtered.length;
+
+  const totalPages =
+    Math.ceil(total/PAGE_SIZE);
+
+
+  if (currentPage > totalPages) {
+
+    currentPage = Math.max(1,totalPages);
+
+  }
+
+
+  const start =
+    (currentPage-1)*PAGE_SIZE;
+
+  const visible =
+    filtered.slice(start,start+PAGE_SIZE);
+
+
+  videoGrid.innerHTML = "";
+
+
+  if (visible.length === 0) {
+
+    const empty =
+      document.createElement("div");
+
+    empty.className = "empty-state";
+
+    empty.innerHTML = `
+      <i class="fa-solid fa-film"></i>
+      <h3>No matching videos found</h3>
+      <p>Try another title or reset the filters.</p>
+    `;
+
+    videoGrid.appendChild(empty);
+
+  } else {
+
+    visible.forEach(video => {
+
+      videoGrid.appendChild(
+        createVideoCard(video)
+      );
+
+    });
+
+  }
+
+
+  const first =
+    total === 0 ? 0 : start+1;
+
+  const last =
+    Math.min(start+PAGE_SIZE,total);
+
+
+  resultsText.innerHTML = `
+    Showing <strong>${first}–${last}</strong>
+    of <strong>${total}</strong> video entries
+    · Page ${total === 0 ? 0 : currentPage}/${totalPages}
+  `;
+
+
+  renderPagination(totalPages);
+
+}
+
+
+/* =====================================
+   18. CATEGORY BUTTONS
+===================================== */
+
+filterButtons.forEach(button => {
+
+  button.addEventListener("click",() => {
+
+    filterButtons.forEach(item => {
+
+      item.classList.remove("active");
+
+    });
+
+    button.classList.add("active");
+
+    currentCategory =
+      button.dataset.category;
+
+    currentPage = 1;
+
+    renderVideos();
+
+  });
+
+});
+
+
+/* =====================================
+   19. SEARCH
+===================================== */
+
+videoSearch.addEventListener("input",() => {
+
+  currentPage = 1;
+
+  renderVideos();
+
+});
+
+
+document.getElementById("searchButton")
+  .addEventListener("click",() => {
+
+    currentPage = 1;
+
+    renderVideos();
+
+  });
+
+
+videoSearch.addEventListener("keydown",event => {
+
+  if (event.key === "Enter") {
+
+    currentPage = 1;
+
+    renderVideos();
+
+  }
+
+});
+
+
+/* =====================================
+   20. YEAR FILTER
+===================================== */
+
+yearFilter.addEventListener("change",() => {
+
+  currentPage = 1;
+
+  renderVideos();
+
+});
+
+
+/* =====================================
+   21. SORTING
+===================================== */
+
+sortFilter.addEventListener("change",() => {
+
+  currentPage = 1;
+
+  renderVideos();
+
+});
+
+
+/* =====================================
+   22. RESET FILTERS
+===================================== */
+
+document.getElementById("resetFilters")
+  .addEventListener("click",() => {
+
+    videoSearch.value = "";
+
+    yearFilter.value = "all";
+
+    sortFilter.value = "oldest";
+
+    currentCategory = "all";
+
+    currentPage = 1;
+
+
+    filterButtons.forEach(button => {
+
+      button.classList.toggle(
+        "active",
+        button.dataset.category === "all"
+      );
+
+    });
+
+
+    renderVideos();
+
+  });
+
+
+/* =====================================
+   23. SHAREABLE VIDEO SEARCH
+===================================== */
+
+// Example:
+// videos.html?q=Skeleton%20Cartier
+
+const urlParams =
+  new URLSearchParams(window.location.search);
+
+if (urlParams.has("q")) {
+
+  videoSearch.value =
+    urlParams.get("q");
+
+}
+
+
+/* =====================================
+   24. INITIALIZE PAGE
+===================================== */
+
+function initializeVideoPage() {
+
+  renderVideos();
+
+  console.log(
+    "POPCAAN MUSIC WORLD VIDEO PAGE READY"
+  );
+
+  console.log(
+    "Total video entries:",
+    videos.length
+  );
+
+  console.log(
+    "Direct video links:",
+    directVideos
+  );
+
+  console.log(
+    "Historical list entries:",
+    cataloguedVideos
+  );
+
+  console.log(
+    "Additional discovery entries:",
+    discoveryVideos
+  );
+
+}
+
+initializeVideoPage();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Popcaan Audio Library | POPCAAN MUSIC WORLD</title>
+<meta name="description" content="Discover Popcaan's official audio uploads, visualizers and music videos. Free music discovery with YouTube playback.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<style>
+:root{--bg:#080b10;--surface:#101620;--surface2:#151e2a;--border:rgba(255,255,255,.09);--lime:#b7f34a;--blue:#3977ff;--cyan:#54e2db;--white:#f5f7fb;--muted:#929cab;--heading:'Space Grotesk',sans-serif;--body:'Inter',sans-serif;--code:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}body{background:var(--bg);color:var(--white);font-family:var(--body);overflow-x:hidden}a{color:inherit;text-decoration:none}button,input,select{font:inherit}button{cursor:pointer}img{max-width:100%;display:block}.container{width:min(1300px,90%);margin:auto}.section{padding:82px 0}.tag{display:block;color:var(--lime);font:10px var(--code);letter-spacing:2px;margin-bottom:15px}.heading{font:700 clamp(30px,5vw,51px)/1.12 var(--heading);margin-bottom:14px}.heading span{color:var(--lime)}.description{max-width:700px;color:var(--muted);font-size:13px;line-height:1.9}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 19px;border-radius:5px;font-size:11px;font-weight:800;border:1px solid transparent;transition:.25s}.btn-primary{background:var(--lime);color:#080b10}.btn-primary:hover{background:#fff;transform:translateY(-3px)}.btn-outline{background:rgba(255,255,255,.04);color:#fff;border-color:var(--border)}.btn-outline:hover{border-color:var(--lime);color:var(--lime)}
+header{height:82px;position:sticky;top:0;z-index:1000;background:rgba(8,11,16,.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}.navbar{width:min(1400px,92%);height:100%;margin:auto;display:flex;align-items:center;justify-content:space-between}.brand{font:800 21px var(--heading);letter-spacing:-1px}.brand span{color:var(--lime)}.brand small{display:block;color:var(--muted);font:8px var(--code);letter-spacing:3px}.nav-links{display:flex;align-items:center;gap:22px}.nav-links a{color:#b5bdc9;font-size:11px;font-weight:600;transition:.25s}.nav-links a:hover,.nav-links a.active{color:var(--lime)}.nav-cta{padding:11px 15px;background:var(--lime);color:#080b10!important;border-radius:4px}.menu-toggle{display:none;background:none;border:0;color:#fff;font-size:23px}
+.hero{min-height:510px;display:flex;align-items:center;position:relative;overflow:hidden;background:linear-gradient(90deg,#080b10 5%,rgba(8,11,16,.91) 48%,rgba(8,11,16,.4)),linear-gradient(0deg,#080b10,transparent 75%),url('https://media.pitchfork.com/photos/63d176dc560962ebb44a9099/1:1/w_740,h_740,c_limit/Popcaan.jpg') right center/cover no-repeat}.hero:before{content:"";position:absolute;width:430px;height:430px;background:var(--blue);filter:blur(180px);opacity:.17;left:-190px}.hero-content{width:min(1250px,88%);margin:auto;position:relative;z-index:2;animation:rise .8s ease}.crumb{font:10px var(--code);color:var(--muted);margin-bottom:24px}.crumb a{color:var(--lime)}.hero-label{display:inline-flex;align-items:center;gap:9px;padding:10px 14px;border:1px solid rgba(183,243,74,.25);background:rgba(183,243,74,.08);border-radius:30px;color:var(--lime);font:10px var(--code)}.dot{width:7px;height:7px;background:var(--lime);border-radius:50%;box-shadow:0 0 12px var(--lime);animation:pulse 1.5s infinite}.hero h1{font:700 clamp(60px,10vw,112px)/.96 var(--heading);letter-spacing:-5px;margin:28px 0 20px}.hero h1 span{color:var(--lime)}.hero p{max-width:600px;color:#c1c9d4;font-size:14px;line-height:1.9;margin-bottom:27px}.hero-actions{display:flex;flex-wrap:wrap;gap:11px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:-18px;position:relative;z-index:5}.stat{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:21px;transition:.25s}.stat:hover{transform:translateY(-4px);border-color:var(--lime)}.stat i{color:var(--lime);font-size:19px;margin-bottom:12px}.stat h2{font:700 29px var(--heading)}.stat p{font:9px var(--code);color:var(--muted);margin-top:5px}
+.player-section{padding-top:90px}.player-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,.75fr);gap:20px;margin-top:30px}.player-shell{border:1px solid var(--border);border-radius:10px;overflow:hidden;background:#000;min-width:0}.player-shell iframe{width:100%;aspect-ratio:16/9;display:block;border:0;background:#000}.player-placeholder{aspect-ratio:16/9;display:grid;place-items:center;text-align:center;padding:25px;background:radial-gradient(circle at 80% 15%,rgba(57,119,255,.32),transparent 40%),linear-gradient(135deg,#172336,#080b10)}.player-placeholder i{font-size:48px;color:var(--lime);margin-bottom:15px}.player-placeholder h3{font:600 21px var(--heading);margin-bottom:8px}.player-placeholder p{max-width:420px;color:var(--muted);font-size:12px;line-height:1.8}.player-meta{padding:17px;background:var(--surface)}.player-meta h3{font:600 17px var(--heading);margin-bottom:6px}.player-meta p{font:10px var(--code);color:var(--lime)}.now-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px;display:flex;flex-direction:column;justify-content:space-between}.now-art{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:7px;background:var(--surface2);margin-bottom:17px}.now-card h3{font:600 20px var(--heading);margin-bottom:6px}.now-card p{font-size:11px;color:var(--muted);line-height:1.7}.now-card .btn{width:100%;margin-top:18px}
+.library{background:#0c1119;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}.toolbar{display:flex;gap:11px;flex-wrap:wrap;margin-top:30px}.search{flex:1;min-width:250px;display:flex;overflow:hidden;background:var(--surface);border:1px solid var(--border);border-radius:6px}.search input{flex:1;min-width:0;padding:15px;background:transparent;color:#fff;border:0;outline:0;font-size:12px}.search input::placeholder{color:#697587}.search button{padding:0 18px;background:var(--lime);border:0;color:#080b10}.select{min-height:48px;padding:0 13px;background:var(--surface);color:#fff;border:1px solid var(--border);border-radius:6px;outline:0;font-size:11px}.select option{background:var(--surface)}.filters{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}.filter{padding:10px 14px;border:1px solid var(--border);border-radius:30px;background:var(--surface);color:#b5bdc9;font-size:10px;font-weight:700}.filter.active,.filter:hover{background:var(--lime);color:#080b10;border-color:var(--lime)}.statusbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:18px 0;margin-bottom:20px;border-bottom:1px solid var(--border)}.statusbar p{font-size:11px;color:var(--muted)}.statusbar strong{color:var(--lime)}.reset{border:0;background:none;color:var(--lime);font-size:10px;font-weight:800}
+.audio-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.audio-card{min-width:0;overflow:hidden;background:var(--surface);border:1px solid var(--border);border-radius:9px;transition:transform .25s,border-color .25s,box-shadow .25s;animation:rise .35s ease both}.audio-card:hover{transform:translateY(-6px);border-color:var(--lime);box-shadow:0 17px 35px rgba(0,0,0,.3)}.cover-wrap{position:relative;aspect-ratio:1/1;overflow:hidden;background:radial-gradient(circle at 80% 15%,rgba(57,119,255,.45),transparent 42%),linear-gradient(135deg,#182436,#080b10)}.cover{width:100%;height:100%;object-fit:cover;transition:transform .45s}.audio-card:hover .cover{transform:scale(1.06)}.cover-fallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;color:var(--lime);font:700 23px var(--heading);letter-spacing:1px}.cover-fallback small{font:9px var(--code);color:#b9c4d0;margin-top:10px;letter-spacing:2px}.track-number{position:absolute;top:10px;left:10px;padding:6px 8px;background:rgba(0,0,0,.72);border-radius:4px;color:#fff;font:9px var(--code);z-index:2}.cover-type{position:absolute;bottom:10px;left:10px;padding:5px 7px;border-radius:3px;background:rgba(0,0,0,.7);color:var(--cyan);font:8px var(--code);z-index:2}.audio-info{padding:14px}.audio-info h3{font:600 14px/1.4 var(--heading);margin-bottom:6px;overflow-wrap:anywhere}.audio-info p{font:9px var(--code);color:var(--muted);line-height:1.7}.audio-actions{display:flex;gap:7px;margin-top:13px}.audio-actions button,.audio-actions a{flex:1;min-width:0;min-height:35px;display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 6px;background:rgba(183,243,74,.07);border:1px solid rgba(183,243,74,.18);border-radius:4px;color:var(--lime);font-size:9px;font-weight:800}.audio-actions button:hover,.audio-actions a:hover{background:var(--lime);color:#080b10}.empty{grid-column:1/-1;padding:45px 20px;text-align:center;color:var(--muted);border:1px dashed var(--border);border-radius:9px}.empty i{display:block;color:var(--lime);font-size:32px;margin-bottom:12px}.pagination{display:flex;justify-content:center;align-items:center;gap:7px;flex-wrap:wrap;margin-top:35px}.page-btn{min-width:38px;height:38px;padding:7px;border:1px solid var(--border);border-radius:5px;background:var(--surface);color:#b5bdc9;font-size:11px}.page-btn.active,.page-btn:hover:not(:disabled){background:var(--lime);border-color:var(--lime);color:#080b10}.page-btn:disabled{opacity:.3;cursor:not-allowed}
+.api-panel{margin-top:24px;padding:20px;background:rgba(57,119,255,.07);border:1px solid rgba(57,119,255,.23);border-radius:8px}.api-panel h3{font:600 14px var(--heading);margin-bottom:8px}.api-panel p{font-size:11px;color:var(--muted);line-height:1.8}.api-panel code{color:var(--cyan);font-family:var(--code)}.api-status{margin-top:11px;color:var(--lime)!important;font-family:var(--code);font-size:10px!important}.api-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}.api-actions input{flex:1;min-width:230px;background:var(--surface);border:1px solid var(--border);border-radius:5px;color:#fff;padding:11px;font-size:11px}.api-actions button{border:0;border-radius:5px;background:var(--lime);color:#080b10;padding:11px 15px;font-size:10px;font-weight:800}.api-note{margin-top:10px!important;font-size:10px!important}
+.source-box{display:flex;justify-content:space-between;align-items:center;gap:25px;padding:35px;background:radial-gradient(circle at 90% 10%,rgba(57,119,255,.18),transparent 40%),var(--surface);border:1px solid var(--border);border-radius:10px}.source-box h2{font:600 clamp(25px,4vw,40px) var(--heading);margin-bottom:10px}.source-box p{max-width:620px;color:var(--muted);font-size:12px;line-height:1.9}.source-icon{flex-shrink:0;color:#ff3030;font-size:80px}
+footer{background:#06090d;padding:58px 0 24px}.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:38px;padding-bottom:38px}.footer-description{max-width:390px;color:var(--muted);font-size:12px;line-height:1.9;margin-top:15px}.footer-column h4{font:11px var(--code);color:var(--lime);margin-bottom:17px}.footer-column a{display:block;color:#9da7b6;font-size:11px;margin:12px 0}.footer-column a:hover{color:var(--lime)}.footer-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid var(--border);padding-top:20px}.footer-bottom p{font:9px var(--code);color:#697485}.float-youtube{position:fixed;z-index:900;right:24px;bottom:24px;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#ff3030;color:white;font-size:22px;box-shadow:0 8px 28px rgba(0,0,0,.4);transition:.25s}.float-youtube:hover{transform:scale(1.12)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+@media(max-width:1100px){.audio-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:800px){.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:81px;left:0;width:100%;padding:24px;background:#0b1018;border-bottom:1px solid var(--border);flex-direction:column;align-items:flex-start;gap:19px}.nav-links.open{display:flex}.stats{grid-template-columns:repeat(2,1fr)}.audio-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.player-layout{grid-template-columns:1fr}.now-card{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center}.now-art{margin:0}.now-card .btn{grid-column:1/-1}.source-box{align-items:flex-start;flex-direction:column}.footer-grid{grid-template-columns:repeat(2,1fr)}.footer-grid>div:first-child{grid-column:1/-1}}
+@media(max-width:520px){.section{padding:62px 0}.hero{min-height:460px;background-position:64% center}.hero h1{letter-spacing:-3px}.toolbar{flex-direction:column}.search{min-height:47px}.select{width:100%;min-height:45px}.audio-grid{grid-template-columns:1fr 1fr;gap:10px}.audio-info{padding:11px}.audio-info h3{font-size:12px}.audio-actions button,.audio-actions a{font-size:8px}.stats{gap:9px}.stat{padding:16px}.stat h2{font-size:24px}.now-card{grid-template-columns:90px 1fr;padding:13px}.footer-grid{grid-template-columns:1fr}.footer-grid>div:first-child{grid-column:auto}.source-icon{font-size:60px}}
+@media(max-width:360px){.audio-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="navbar">
+    <a href="index.html" class="brand">POPCAAN<span>.</span><small>MUSIC WORLD</small></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">HOME</a>
+      <a href="album.html">ALBUMS</a>
+      <a href="singles.html">SINGLES</a>
+      <a href="featured.html">FEATURED</a>
+      <a href="videos.html">VIDEOS</a>
+      <a href="audio.html" class="active">AUDIO</a>
+      <a href="latest.html">LATEST</a>
+      <a href="https://www.youtube.com/@PopcaanMusic" target="_blank" rel="noopener noreferrer" class="nav-cta">OFFICIAL YOUTUBE</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="hero">
+  <div class="hero-content">
+    <div class="crumb"><a href="index.html">HOME</a> / AUDIO LIBRARY</div>
+    <div class="hero-label"><span class="dot"></span> FREE POPCAAN AUDIO DISCOVERY</div>
+    <h1>PRESS PLAY.<br><span>FEEL UNRULY.</span></h1>
+    <p>Explore Popcaan's official audio uploads, visualizers and music videos. Every catalogue card uses its own YouTube thumbnail when the official channel provides one. Playback stays on YouTube.</p>
+    <div class="hero-actions">
+      <a href="#audioLibrary" class="btn btn-primary"><i class="fa-solid fa-headphones"></i> EXPLORE AUDIO</a>
+      <a href="https://www.youtube.com/@PopcaanMusic" target="_blank" rel="noopener noreferrer" class="btn btn-outline"><i class="fa-brands fa-youtube"></i> OFFICIAL CHANNEL</a>
+    </div>
+  </div>
+</section>
+<section class="container">
+  <div class="stats">
+    <div class="stat"><i class="fa-solid fa-music"></i><h2 id="audioTotal">17</h2><p>LOADED MUSIC UPLOADS</p></div>
+    <div class="stat"><i class="fa-solid fa-images"></i><h2 id="imageTotal">17</h2><p>INDIVIDUAL THUMBNAILS</p></div>
+    <div class="stat"><i class="fa-solid fa-cloud-arrow-down"></i><h2>500</h2><p>MAXIMUM LOAD TARGET</p></div>
+    <div class="stat"><i class="fa-brands fa-youtube"></i><h2>FREE</h2><p>YOUTUBE PLAYBACK</p></div>
+  </div>
+</section>
+<section class="section player-section">
+  <div class="container">
+    <span class="tag">// 01. YOUTUBE AUDIO PLAYER</span>
+    <h2 class="heading">YOUR <span>NOW PLAYING.</span></h2>
+    <p class="description">Choose a song card and play its official upload here. The YouTube player handles playback, licensing and any ads or account restrictions applied by YouTube.</p>
+    <div class="player-layout">
+      <div class="player-shell" id="playerShell">
+        <div class="player-placeholder" id="playerPlaceholder"><div><i class="fa-solid fa-circle-play"></i><h3>Choose a track to start</h3><p>Select any audio card below. The official YouTube video or audio upload will open in this player.</p></div></div>
+      </div>
+      <aside class="now-card">
+        <img class="now-art" id="nowArt" src="https://media.pitchfork.com/photos/63d176dc560962ebb44a9099/1:1/w_740,h_740,c_limit/Popcaan.jpg" alt="Popcaan artist artwork">
+        <div><span class="tag">NOW SELECTED</span><h3 id="nowTitle">Nothing playing</h3><p id="nowMeta">Popcaan · Select a track</p></div>
+        <a id="openYoutube" class="btn btn-primary" href="https://www.youtube.com/@PopcaanMusic" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube"></i> OPEN ON YOUTUBE</a>
+      </aside>
+    </div>
+  </div>
+</section>
+<section class="section library" id="audioLibrary">
+  <div class="container">
+    <span class="tag">// 02. OFFICIAL AUDIO COLLECTION</span>
+    <h2 class="heading">DISCOVER THE <span>MUSIC.</span></h2>
+    <p class="description">The starter list contains individually identified Popcaan channel uploads. Connect the free YouTube Data API below to load up to 500 music-related uploads from Popcaan's official uploads playlist. The page displays only entries returned by YouTube; it does not invent missing songs.</p>
+    <div class="toolbar">
+      <div class="search"><input id="audioSearch" type="search" placeholder="Search song title or year..." aria-label="Search audio tracks"><button id="searchButton" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button></div>
+      <select class="select" id="yearFilter" aria-label="Filter by year"><option value="all">ALL YEARS</option></select>
+      <select class="select" id="sortFilter" aria-label="Sort tracks"><option value="newest">NEWEST FIRST</option><option value="oldest">OLDEST FIRST</option><option value="az">TITLE A–Z</option><option value="za">TITLE Z–A</option></select>
+    </div>
+    <div class="filters">
+      <button class="filter active" data-filter="all">ALL MUSIC</button>
+      <button class="filter" data-filter="audio">OFFICIAL AUDIO</button>
+      <button class="filter" data-filter="visualizer">VISUALIZERS</button>
+      <button class="filter" data-filter="video">MUSIC VIDEOS</button>
+    </div>
+    <div class="statusbar"><p id="resultsText" aria-live="polite">Loading starter tracks...</p><button class="reset" id="resetFilters"><i class="fa-solid fa-rotate-left"></i> RESET FILTERS</button></div>
+    <div class="audio-grid" id="audioGrid"></div>
+    <div class="pagination" id="pagination"></div>
+    <div class="api-panel">
+      <h3><i class="fa-solid fa-plug"></i> CONNECT THE OFFICIAL 500-ITEM CATALOGUE</h3>
+      <p>To fetch real uploads and their individual YouTube thumbnails, create a YouTube Data API v3 key, restrict it to this website and the YouTube Data API, then paste it below. The browser can retrieve public uploads without a user sign-in. YouTube's current playlist and video-list methods support pages/batches of up to 50 items, so this page loads them in batches until it reaches 500 or the channel has no more matching uploads.</p>
+      <div class="api-actions"><input id="apiKeyInput" type="password" autocomplete="off" placeholder="Paste your restricted YouTube Data API key"><button id="connectApi">LOAD OFFICIAL UPLOADS</button></div>
+      <p class="api-status" id="apiStatus">Starter catalogue ready. Add an API key to retrieve more official channel uploads.</p>
+      <p class="api-note">API key note: a key in a static HTML file is visible to visitors. Restrict it by website referrer and restrict API access to YouTube Data API v3. Do not paste an unrestricted key.</p>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="source-box">
+      <div><span class="tag">// 03. OFFICIAL ARTIST SOURCE</span><h2>SUPPORT THE <span style="color:var(--lime)">UNRULY.</span></h2><p>Find more songs, official audio uploads and music visualizers directly from Popcaan's verified YouTube Artist Channel and official website.</p><br><a class="btn btn-primary" href="https://www.youtube.com/@PopcaanMusic" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube"></i> POPCAAN ON YOUTUBE</a> <a class="btn btn-outline" href="https://officialpopcaan.com/" target="_blank" rel="noopener noreferrer">OFFICIAL WEBSITE</a></div>
+      <i class="fa-brands fa-youtube source-icon"></i>
+    </div>
+  </div>
+</section>
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <span class="tag">// 04. MORE MUSIC COLLECTIONS</span><h2 class="heading">KEEP <span>EXPLORING.</span></h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:13px;margin-top:25px">
+      <a class="audio-card" href="album.html"><div class="audio-info"><h3>ALBUMS</h3><p>PROJECT LIBRARY</p></div></a>
+      <a class="audio-card" href="singles.html"><div class="audio-info"><h3>SOLO SINGLES</h3><p>LEAD-ARTIST COLLECTION</p></div></a>
+      <a class="audio-card" href="featured.html"><div class="audio-info"><h3>FEATURED</h3><p>GUEST APPEARANCES</p></div></a>
+      <a class="audio-card" href="videos.html"><div class="audio-info"><h3>VIDEOS</h3><p>VIDEO DISCOVERY</p></div></a>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div><a href="index.html" class="brand">POPCAAN<span>.</span><small>MUSIC WORLD</small></a><p class="footer-description">An independent music discovery platform celebrating Popcaan and Jamaican Dancehall. Music is played through authorized YouTube uploads and external streaming destinations.</p></div>
+      <div class="footer-column"><h4>DISCOVER MUSIC</h4><a href="index.html">Home</a><a href="album.html">Albums</a><a href="singles.html">Solo Singles</a><a href="featured.html">Featured Songs</a><a href="videos.html">Music Videos</a><a href="audio.html">Audio Library</a></div>
+      <div class="footer-column"><h4>OFFICIAL LINKS</h4><a href="https://officialpopcaan.com/" target="_blank" rel="noopener noreferrer">Official Website</a><a href="https://www.youtube.com/@PopcaanMusic" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://music.apple.com/us/artist/popcaan/1098276161" target="_blank" rel="noopener noreferrer">Apple Music</a><a href="contact.html">Contact</a></div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 POPCAAN MUSIC WORLD</p><p>INDEPENDENT FAN PROJECT · NOT AFFILIATED WITH POPCAAN</p></div>
+  </div>
+</footer>
+<a href="https://www.youtube.com/@PopcaanMusic" target="_blank" rel="noopener noreferrer" class="float-youtube" aria-label="Popcaan YouTube"><i class="fa-brands fa-youtube"></i></a>
+<script>
+/* =====================================================
+   POPCAAN AUDIO LIBRARY
+   Starter records are tied to known Popcaan-channel uploads.
+   Optional YouTube Data API integration loads up to 500
+   actual public music uploads with their own thumbnails.
+===================================================== */
+
+const CHANNEL_ID = "UCYGHSw2kacL589nNX4l0fMg";
+// YouTube's channel uploads playlist uses the channel ID with UC changed to UU.
+const UPLOADS_PLAYLIST_ID = "UUYGHSw2kacL589nNX4l0fMg";
+const MAX_AUDIO_ITEMS = 500;
+const PAGE_SIZE = 24;
+
+// Verified/identified starter uploads. Each has its own YouTube thumbnail URL.
+const starterTracks = [
+  {id:"nCkqzLNE9W8",title:"We Caa Done (feat. Drake)",year:2023,kind:"video",source:"Popcaan official website"},
+  {id:"3xUFh_6N0IY",title:"Next To Me (feat. Toni-Ann Singh)",year:2022,kind:"video",source:"Popcaan official website"},
+  {id:"xRC_U4uSuYI",title:"Skeleton Cartier",year:2022,kind:"video",source:"Popcaan official website"},
+  {id:"TjJZNdLSexU",title:"Great Is He (Album Trailer)",year:2023,kind:"video",source:"Popcaan official website"},
+  {id:"8533MI2YG9A",title:"Great Is He (Official Visualizer)",year:2023,kind:"visualizer",source:"Popcaan official channel"},
+  {id:"1yBVYvPYiLs",title:"St. Thomas Native (feat. Chronic Law)",year:2023,kind:"visualizer",source:"Popcaan official channel"},
+  {id:"68LZ5utJVr8",title:"My Type (Audio Visual)",year:2018,kind:"visualizer",source:"Popcaan official channel"},
+  {id:"i7dWl19kT9Q",title:"One Million Bees (Official Audio)",year:2025,kind:"audio",source:"Popcaan official channel"},
+  {id:"c85Yhrf3bG0",title:"Nothing Without God (Official Audio)",year:2025,kind:"audio",source:"Popcaan official channel"},
+  {id:"yYKZw74Ex8w",title:"Soldier (Official Audio)",year:2025,kind:"audio",source:"Popcaan official channel"},
+  {id:"tan-o6Kr7cs",title:"We Alright (Official Audio)",year:2025,kind:"audio",source:"Popcaan official channel"},
+  {id:"xJfP49-vVRQ",title:"Greatness Inside Out (Official Audio)",year:2025,kind:"audio",source:"Popcaan official channel"},
+  {id:"tr2tbIg0hEM",title:"Unlocked (Official Audio)",year:2026,kind:"audio",source:"Popcaan upload listing"},
+  {id:"77gTTB4_gvA",title:"Best / Blessed",year:2019,kind:"video",source:"Popcaan official video catalogue"},
+  {id:"ZjVAGAkpgHw",title:"Win",year:2021,kind:"video",source:"Popcaan official video catalogue"},
+  {id:"tDsfZVrs3j8",title:"Promise",year:2019,kind:"video",source:"Popcaan official video catalogue"},
+  {id:"zOxrqySFK4M",title:"Wine For Me",year:2018,kind:"video",source:"Popcaan official video catalogue"},
+  {id:"W7UedWQiLC8",title:"Cream (feat. Frahcess One)",year:2020,kind:"video",source:"Popcaan official video catalogue"}
+].map((track,index)=>({
+  ...track,
+  number:index+1,
+  thumbnail:`https://i.ytimg.com/vi/${track.id}/hqdefault.jpg`,
+  url:`https://www.youtube.com/watch?v=${track.id}`,
+  embed:`https://www.youtube-nocookie.com/embed/${track.id}`
+}));
+
+let tracks = [...starterTracks];
+let activeFilter = "all";
+let currentPage = 1;
+let playerLoadedId = "";
+
+const audioGrid = document.getElementById("audioGrid");
+const audioSearch = document.getElementById("audioSearch");
+const yearFilter = document.getElementById("yearFilter");
+const sortFilter = document.getElementById("sortFilter");
+const pagination = document.getElementById("pagination");
+const resultsText = document.getElementById("resultsText");
+const filterButtons = document.querySelectorAll(".filter");
+const apiStatus = document.getElementById("apiStatus");
+
+/* Mobile navigation */
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+menuToggle.addEventListener("click",()=>{
+  const open = navLinks.classList.toggle("open");
+  menuToggle.setAttribute("aria-expanded",String(open));
+  menuToggle.innerHTML = open ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+});
+navLinks.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{
+  navLinks.classList.remove("open");
+  menuToggle.setAttribute("aria-expanded","false");
+  menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+}));
+
+function chooseThumbnail(thumbnails={}) {
+  return thumbnails.maxres?.url || thumbnails.standard?.url || thumbnails.high?.url || thumbnails.medium?.url || thumbnails.default?.url || "";
+}
+
+function durationFromISO(iso="") {
+  const match = iso.match(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/);
+  if(!match) return "";
+  const h = Number(match[1]||0), m = Number(match[2]||0), s = Number(match[3]||0);
+  return h ? `${h}:${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}` : `${m}:${String(s).padStart(2,"0")}`;
+}
+
+function detectKind(title="",categoryId="") {
+  const t = title.toLowerCase();
+  if(/official audio|\baudio\b/.test(t)) return "audio";
+  if(/visuali[sz]er|audio visual/.test(t)) return "visualizer";
+  if(/official video|music video|lyric video|official lyric/.test(t) || categoryId === "10") return "video";
+  return "audio";
+}
+
+function updateYearOptions() {
+  const selected = yearFilter.value;
+  const years = [...new Set(tracks.map(t=>t.year).filter(Boolean))].sort((a,b)=>b-a);
+  yearFilter.innerHTML = '<option value="all">ALL YEARS</option>';
+  years.forEach(year=>{
+    const option = document.createElement("option");
+    option.value = String(year);
+    option.textContent = String(year);
+    yearFilter.appendChild(option);
+  });
+  if(years.includes(Number(selected))) yearFilter.value = selected;
+}
+
+function getFilteredTracks() {
+  const query = audioSearch.value.trim().toLowerCase();
+  const year = yearFilter.value;
+  let result = tracks.filter(track=>{
+    const matchesText = `${track.title} ${track.year} ${track.kind} ${track.source||""}`.toLowerCase().includes(query);
+    const matchesYear = year === "all" || String(track.year) === year;
+    const matchesKind = activeFilter === "all" || track.kind === activeFilter;
+    return matchesText && matchesYear && matchesKind;
+  });
+  const sort = sortFilter.value;
+  if(sort === "oldest") result.sort((a,b)=>(a.year||0)-(b.year||0) || a.title.localeCompare(b.title));
+  else if(sort === "az") result.sort((a,b)=>a.title.localeCompare(b.title));
+  else if(sort === "za") result.sort((a,b)=>b.title.localeCompare(a.title));
+  else result.sort((a,b)=>(b.year||0)-(a.year||0) || a.title.localeCompare(b.title));
+  return result;
+}
+
+function makeCard(track) {
+  const card = document.createElement("article");
+  card.className = "audio-card";
+
+  const coverWrap = document.createElement("div");
+  coverWrap.className = "cover-wrap";
+  const image = document.createElement("img");
+  image.className = "cover";
+  image.src = track.thumbnail || "https://media.pitchfork.com/photos/63d176dc560962ebb44a9099/1:1/w_740,h_740,c_limit/Popcaan.jpg";
+  image.alt = `Artwork for ${track.title}`;
+  image.loading = "lazy";
+  image.onerror = ()=>{
+    image.onerror = null;
+    image.src = "https://media.pitchfork.com/photos/63d176dc560962ebb44a9099/1:1/w_740,h_740,c_limit/Popcaan.jpg";
+  };
+  const number = document.createElement("span");
+  number.className = "track-number";
+  number.textContent = `#${String(track.number||0).padStart(3,"0")}`;
+  const type = document.createElement("span");
+  type.className = "cover-type";
+  type.textContent = track.kind === "audio" ? "OFFICIAL AUDIO" : track.kind === "visualizer" ? "VISUALIZER" : "MUSIC VIDEO";
+  coverWrap.append(image,number,type);
+
+  const info = document.createElement("div");
+  info.className = "audio-info";
+  const title = document.createElement("h3");
+  title.textContent = track.title;
+  const meta = document.createElement("p");
+  meta.textContent = `POPCAAN · ${track.year || "Release year not listed"}${track.duration ? " · " + track.duration : ""}`;
+  const actions = document.createElement("div");
+  actions.className = "audio-actions";
+  const play = document.createElement("button");
+  play.type = "button";
+  play.innerHTML = '<i class="fa-solid fa-play"></i> PLAY';
+  play.addEventListener("click",()=>playTrack(track));
+  const youtube = document.createElement("a");
+  youtube.href = track.url || `https://www.youtube.com/results?search_query=${encodeURIComponent("Popcaan " + track.title + " official audio")}`;
+  youtube.target = "_blank";
+  youtube.rel = "noopener noreferrer";
+  youtube.innerHTML = '<i class="fa-brands fa-youtube"></i> YOUTUBE';
+  actions.append(play,youtube);
+  info.append(title,meta,actions);
+  card.append(coverWrap,info);
+  return card;
+}
+
+function playTrack(track) {
+  const shell = document.getElementById("playerShell");
+  const iframe = document.createElement("iframe");
+  iframe.src = `${track.embed || `https://www.youtube-nocookie.com/embed/${track.id}`}?autoplay=1&rel=0`;
+  iframe.title = `${track.title} - Popcaan YouTube player`;
+  iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+  iframe.referrerPolicy = "strict-origin-when-cross-origin";
+  iframe.allowFullscreen = true;
+  iframe.className = "player-frame";
+  shell.innerHTML = "";
+  shell.appendChild(iframe);
+  const meta = document.createElement("div");
+  meta.className = "player-meta";
+  const title = document.createElement("h3");
+  title.textContent = track.title;
+  const source = document.createElement("p");
+  source.textContent = `${track.year || "Popcaan"} · YOUTUBE PLAYER`;
+  meta.append(title,source);
+  shell.appendChild(meta);
+  document.getElementById("nowTitle").textContent = track.title;
+  document.getElementById("nowMeta").textContent = `Popcaan · ${track.year || "Release year not listed"}`;
+  document.getElementById("nowArt").src = track.thumbnail;
+  document.getElementById("openYoutube").href = track.url;
+  playerLoadedId = track.id;
+}
+
+function addPageButton(label,page,active=false,disabled=false) {
+  const button = document.createElement("button");
+  button.className = "page-btn" + (active ? " active" : "");
+  button.textContent = label;
+  button.disabled = disabled;
+  button.addEventListener("click",()=>{
+    currentPage = page;
+    renderTracks();
+    document.getElementById("audioLibrary").scrollIntoView({behavior:"smooth",block:"start"});
+  });
+  pagination.appendChild(button);
+}
+
+function renderPagination(totalPages) {
+  pagination.innerHTML = "";
+  if(totalPages <= 1) return;
+  addPageButton("‹",currentPage-1,false,currentPage===1);
+  for(let page=1;page<=totalPages;page++) addPageButton(String(page),page,currentPage===page);
+  addPageButton("›",currentPage+1,false,currentPage===totalPages);
+}
+
+function renderTracks() {
+  const filtered = getFilteredTracks();
+  const totalPages = Math.ceil(filtered.length/PAGE_SIZE);
+  if(currentPage > totalPages) currentPage = Math.max(1,totalPages);
+  const start = (currentPage-1)*PAGE_SIZE;
+  const visible = filtered.slice(start,start+PAGE_SIZE);
+  audioGrid.innerHTML = "";
+  if(!visible.length) {
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.innerHTML = '<i class="fa-solid fa-headphones"></i><h3>No matching tracks</h3><p>Try a different title or reset the filters.</p>';
+    audioGrid.appendChild(empty);
+  } else visible.forEach(track=>audioGrid.appendChild(makeCard(track)));
+  const first = filtered.length ? start+1 : 0;
+  const last = Math.min(start+PAGE_SIZE,filtered.length);
+  resultsText.innerHTML = `Showing <strong>${first}–${last}</strong> of <strong>${filtered.length}</strong> loaded music uploads · Page ${filtered.length ? currentPage : 0}/${totalPages}`;
+  document.getElementById("audioTotal").textContent = tracks.length;
+  document.getElementById("imageTotal").textContent = tracks.filter(t=>t.thumbnail).length;
+  renderPagination(totalPages);
+}
+
+function setApiStatus(message,isError=false) {
+  apiStatus.textContent = message;
+  apiStatus.style.color = isError ? "#ff9a9a" : "var(--lime)";
+}
+
+async function apiGet(url) {
+  const response = await fetch(url);
+  const data = await response.json();
+  if(!response.ok || data.error) {
+    throw new Error(data.error?.message || `YouTube API request failed (${response.status})`);
+  }
+  return data;
+}
+
+async function loadOfficialUploads(apiKey) {
+  if(!apiKey || apiKey.length < 15) throw new Error("Enter a valid YouTube Data API key first.");
+  setApiStatus("Connecting to Popcaan's official uploads playlist…");
+
+  // Step 1: collect up to 500 public uploads from the official channel's uploads playlist.
+  const uploadItems = [];
+  let pageToken = "";
+  let pageCount = 0;
+  while(uploadItems.length < MAX_AUDIO_ITEMS && pageCount < 20) {
+    const params = new URLSearchParams({
+      part:"snippet,contentDetails",
+      playlistId:UPLOADS_PLAYLIST_ID,
+      maxResults:"50",
+      key:apiKey
+    });
+    if(pageToken) params.set("pageToken",pageToken);
+    const data = await apiGet(`https://www.googleapis.com/youtube/v3/playlistItems?${params}`);
+    for(const item of (data.items || [])) {
+      const videoId = item.contentDetails?.videoId || item.snippet?.resourceId?.videoId;
+      if(videoId) uploadItems.push({videoId,title:item.snippet?.title || "Popcaan upload",publishedAt:item.snippet?.publishedAt || "",thumbnails:item.snippet?.thumbnails || {}});
+      if(uploadItems.length >= MAX_AUDIO_ITEMS) break;
+    }
+    pageToken = data.nextPageToken || "";
+    pageCount++;
+    if(!pageToken) break;
+  }
+
+  // Step 2: get official video metadata in batches of up to 50 IDs.
+  const details = [];
+  for(let i=0;i<uploadItems.length;i+=50) {
+    const ids = uploadItems.slice(i,i+50).map(item=>item.videoId).join(",");
+    if(!ids) continue;
+    const params = new URLSearchParams({part:"snippet,contentDetails,status",id:ids,key:apiKey});
+    const data = await apiGet(`https://www.googleapis.com/youtube/v3/videos?${params}`);
+    details.push(...(data.items || []));
+    setApiStatus(`Checking official uploads… ${Math.min(i+50,uploadItems.length)} of ${uploadItems.length} processed.`);
+  }
+
+  // Keep music-category videos and titles clearly identified as audio/video music uploads.
+  const musicPattern = /(official audio|\baudio\b|official visuali[sz]er|visuali[sz]er|audio visual|official video|music video|lyric video|official lyric|\blyrics\b)/i;
+  const excludedPattern = /(interview|behind the scenes|album trailer|documentary|tour announcement|merch|live stream)/i;
+  const mapped = details
+    .filter(item => item.snippet?.channelId === CHANNEL_ID)
+    .filter(item => !excludedPattern.test(item.snippet?.title || ""))
+    .filter(item => item.snippet?.categoryId === "10" || musicPattern.test(item.snippet?.title || ""))
+    .map(item => {
+      const title = (item.snippet.title || "Popcaan upload").replace(/^Popcaan\s*[-–:]\s*/i,"").trim();
+      const published = item.snippet.publishedAt || "";
+      const year = published ? new Date(published).getFullYear() : null;
+      const id = item.id;
+      return {
+        id,
+        number:0,
+        title,
+        year,
+        kind:detectKind(item.snippet.title,item.snippet.categoryId),
+        duration:durationFromISO(item.contentDetails?.duration || ""),
+        thumbnail:chooseThumbnail(item.snippet.thumbnails),
+        url:`https://www.youtube.com/watch?v=${id}`,
+        embed:`https://www.youtube-nocookie.com/embed/${id}`,
+        source:"Popcaan official YouTube channel"
+      };
+    });
+
+  // De-duplicate video IDs and keep a maximum of 500 real uploads.
+  const seen = new Set();
+  const unique = mapped.filter(track=>{
+    if(seen.has(track.id)) return false;
+    seen.add(track.id);
+    return true;
+  }).slice(0,MAX_AUDIO_ITEMS);
+
+  if(!unique.length) {
+    throw new Error("No music-related uploads were returned. Check the API key, channel playlist and quota, then try again.");
+  }
+
+  unique.forEach((track,index)=>track.number=index+1);
+  tracks = unique;
+  currentPage = 1;
+  updateYearOptions();
+  renderTracks();
+  setApiStatus(`Loaded ${tracks.length} music-related uploads from Popcaan's official channel. If fewer than 500 exist in the channel's matching public uploads, the page shows the available count rather than adding fake tracks.`);
+}
+
+/* Search, sort and filters */
+audioSearch.addEventListener("input",()=>{currentPage=1;renderTracks();});
+document.getElementById("searchButton").addEventListener("click",()=>{currentPage=1;renderTracks();});
+audioSearch.addEventListener("keydown",event=>{if(event.key==="Enter"){currentPage=1;renderTracks();}});
+yearFilter.addEventListener("change",()=>{currentPage=1;renderTracks();});
+sortFilter.addEventListener("change",()=>{currentPage=1;renderTracks();});
+filterButtons.forEach(button=>button.addEventListener("click",()=>{
+  filterButtons.forEach(item=>item.classList.remove("active"));
+  button.classList.add("active");
+  activeFilter = button.dataset.filter;
+  currentPage = 1;
+  renderTracks();
+}));
+document.getElementById("resetFilters").addEventListener("click",()=>{
+  audioSearch.value="";
+  yearFilter.value="all";
+  sortFilter.value="newest";
+  activeFilter="all";
+  currentPage=1;
+  filterButtons.forEach(button=>button.classList.toggle("active",button.dataset.filter==="all"));
+  renderTracks();
+});
+
+/* API button */
+document.getElementById("connectApi").addEventListener("click",async()=>{
+  const apiKey = document.getElementById("apiKeyInput").value.trim();
+  const button = document.getElementById("connectApi");
+  button.disabled = true;
+  button.textContent = "LOADING…";
+  try {
+    await loadOfficialUploads(apiKey);
+  } catch(error) {
+    console.error(error);
+    setApiStatus(error.message || "Could not load YouTube uploads.",true);
+  } finally {
+    button.disabled = false;
+    button.textContent = "LOAD OFFICIAL UPLOADS";
+  }
+});
+
+/* Initial page */
+updateYearOptions();
+renderTracks();
+console.log("POPCAAN AUDIO LIBRARY READY",{starterTracks:tracks.length,maximum:MAX_AUDIO_ITEMS,channelId:CHANNEL_ID});
+</script>
+</body>
+</html>
